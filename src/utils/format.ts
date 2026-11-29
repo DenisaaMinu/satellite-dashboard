@@ -8,6 +8,8 @@ import type {
     OscsState,
     PassResult,
     RadioState,
+    SailState,
+    SatelliteMode,
     SunlightState,
 } from "../types/telemetry";
 
@@ -114,6 +116,19 @@ export const onOffLabels: Record<OnOff, string> = {
 export const sunlightLabels: Record<SunlightState, string> = {
     sunlight: "In sunlight",
     shadow: "In shadow",
+};
+
+export const sailLabels: Record<SailState, string> = {
+    stowed: "Stowed",
+    deployed: "Deployed",
+};
+
+// Labels for the known modes only. Partial = not every mode has a label,
+// so TypeScript makes you handle a missing one.
+export const modeLabels: Partial<Record<SatelliteMode, string>> = {
+    nominal: "Nominal",
+    safe: "Safe mode",
+    imaging: "Imaging",
 };
 
 export const passResultLabels: Record<PassResult, string> = {

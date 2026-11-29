@@ -9,18 +9,44 @@ import type {
     OnOff,
     OscsState,
     RadioState,
+    SailState,
+    SatelliteMode,
     SunlightState,
     TelemetryValue,
 } from "./telemetry";
 
-// ---------- Denisa: fill these in for your tabs ----------
-// Placeholders so the API and the data files already exist.
-// Replace with a real interface (like CommunicationsTelemetry below) when you build the tab.
+// ---------- Denisa ----------
 
-export type OverviewTelemetry = Record<string, TelemetryValue<number | string>>;
+/**
+ * Only the Overview's own values. The cards and the other tiles reuse
+ * the other tabs' data (camera to Sun from payload, sunlight from orbit).
+ */
+export interface OverviewTelemetry {
+    satelliteMode: TelemetryValue<SatelliteMode>;
+    deorbitSail: TelemetryValue<SailState>;
+}
 export type PowerTelemetry = Record<string, TelemetryValue<number | string>>;
-export type ThermalTelemetry = Record<string, TelemetryValue<number | string>>;
-export type AttitudeTelemetry = Record<string, TelemetryValue<number | string>>;
+
+export interface ThermalTelemetry {
+    battery1Temperature: TelemetryValue;
+    battery2Temperature: TelemetryValue;
+    flightComputerTemperature: TelemetryValue;
+    /** 6 panels, one per side of the satellite (+X, −X, +Y, −Y, +Z, −Z) */
+    solarPanelTemperatures: TelemetryValue[];
+}
+
+export interface AttitudeTelemetry {
+    /** °/s, how fast the satellite turns */
+    bodyRate: TelemetryValue;
+    /** °, how far it points away from where it should point */
+    pointingError: TelemetryValue;
+    /** rpm */
+    reactionWheelSpeed: TelemetryValue;
+    /** µT, the Earth's magnetic field on 3 axes */
+    magnetometerX: TelemetryValue;
+    magnetometerY: TelemetryValue;
+    magnetometerZ: TelemetryValue;
+}
 
 // ---------- Petros ----------
 

@@ -2,11 +2,11 @@ import styles from "./TopBar.module.css";
 import logo from "../../assets/inholland-logo.svg";
 
 import { HealthMenu } from "../../features/alerts/HealthMenu";
-import { getCommunications, getPassSchedule } from "../../api/telemetry";
+import { getCommunications, getOverview, getPassSchedule } from "../../api/telemetry";
 import { useSimulation } from "../../api/simulation";
 import { useApi } from "../../api/useApi";
 import { useNow } from "../../api/useNow";
-import { formatAge, formatTimeUntil, formatUtcTime } from "../../utils/format";
+import { formatAge, formatTimeUntil, formatUtcTime, modeLabels } from "../../utils/format";
 
 /** "12:12:30" in UTC */
 function formatUtcClock(date: Date): string {
@@ -18,15 +18,18 @@ export function TopBar() {
     const comms = useApi(getCommunications);
     const simulation = useSimulation();
     const schedule = useApi(getPassSchedule);
+    const overview = useApi(getOverview);
 
     // When the ground station last heard from the satellite
     const lastData = comms?.lastContact.value ?? undefined;
     const nextPass = schedule?.nextPassStart;
+    // The satellite can send modes we have no label for: then show its own text
+    const mode = overview?.satelliteMode.value;
+    const modeText = mode ? (modeLabels[mode] ?? mode) : "–";
 
     // "–" while the data is still loading
     const infoItems = [
-        // TODO: satellite mode still hard-coded, it comes with Denisa's Overview data
-        { label: "Satellite mode", value: "Normal" },
+        { label: "Satellite mode", value: modeText },
         {
             label: "Last data received",
             value: lastData ? `${formatUtcTime(lastData)} UTC · ${formatAge(lastData, now)} ago` : "–",
