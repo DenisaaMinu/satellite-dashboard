@@ -83,4 +83,7 @@
   --sidebar-width: 232px;
   --tab-indicator-width: 3px;   /* magenta bar on the selected tab */
   --logo-height: 45px;
+
+  /* Layers (z-index): higher = on top */
+  --z-topbar: 1;
 }
