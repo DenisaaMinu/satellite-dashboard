@@ -123,9 +123,10 @@ export const sailLabels: Record<SailState, string> = {
     deployed: "Deployed",
 };
 
-// Figma shows "Normal" for the nominal mode
-export const modeLabels: Record<SatelliteMode, string> = {
-    nominal: "Normal",
+// Labels for the known modes only. Partial = not every mode has a label,
+// so TypeScript makes you handle a missing one.
+export const modeLabels: Partial<Record<SatelliteMode, string>> = {
+    nominal: "Nominal",
     safe: "Safe mode",
     imaging: "Imaging",
 };
