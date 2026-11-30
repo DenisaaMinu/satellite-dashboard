@@ -56,6 +56,10 @@ export const payloadMock: PayloadTelemetry = {
         value: 64,
         unit: "°",
         status: "normal",
+        // A small angle is dangerous: the camera may never point at the Sun.
+        // Critical below 45°, caution below 60°: guess (a usual Sun keep-out angle is 40-45°).
+        // Bar ends (0 to 180°): every possible angle.
+        range: { min: 0, max: 180, safe: { min: 45, max: 180 }, caution: { min: 60, max: 180 } },
         ...lastPass,
     },
     payloadCurrentLastOrbit: { lowest: 0.18, highest: 0.34 },

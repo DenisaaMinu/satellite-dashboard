@@ -2,6 +2,7 @@
 // All times are UTC, because operators work in UTC.
 
 import type {
+    ChargeState,
     ContactState,
     IsoTime,
     OnOff,
@@ -10,7 +11,9 @@ import type {
     RadioState,
     SailState,
     SatelliteMode,
+    Status,
     SunlightState,
+    TelemetryValue,
 } from "../types/telemetry";
 
 const MS_PER_MINUTE = 60_000;
@@ -89,6 +92,41 @@ export function formatLongitude(lon: number): string {
     return `${Math.abs(lon).toFixed(1)}° ${lon >= 0 ? "E" : "W"}`;
 }
 
+/** "Charging", or "No data" when nothing was received */
+export function labelOrNoData<T extends string>(value: T | null, labels: Record<T, string>): string {
+    return value ? labels[value] : "No data";
+}
+
+/** "12.3 V", "64°", or "No data" */
+export function formatValue(item: TelemetryValue, decimals: number): string {
+    // === null, not !item.value: 0 is a real value (like 0.0 A at night)
+    if (item.value === null) return "No data";
+    const number = item.value.toFixed(decimals);
+    if (!item.unit) return number;
+    return item.unit === "°" ? `${number}°` : `${number} ${item.unit}`;
+}
+
+// Figma only shows the normal text. The caution and critical texts are our own words.
+const cameraToSunWarnings: Partial<Record<Status, string>> = {
+    caution: "close to the Sun",
+    serious: "close to the Sun",
+    critical: "too close to the Sun",
+};
+
+/** "64° · not pointing at the Sun", or "No data" */
+export function formatCameraToSun(item: TelemetryValue): string {
+    if (item.value === null) return "No data";
+    return `${formatValue(item, 0)} · ${cameraToSunWarnings[item.status] ?? "not pointing at the Sun"}`;
+}
+
+/** "In sunlight · shadow in 23 min", or "No data" */
+export function formatSunlight(value: SunlightState | null, nextChange: IsoTime, now: Date): string {
+    if (!value) return "No data";
+    // What comes next: shadow after sunlight, sunlight after shadow
+    const upcoming = value === "sunlight" ? "shadow" : "sunlight";
+    return `${sunlightLabels[value]} · ${upcoming} in ${formatTimeUntil(nextChange, now)}`;
+}
+
 // ---------- States as words ----------
 
 export const contactLabels: Record<ContactState, string> = {
@@ -129,6 +167,11 @@ export const modeLabels: Partial<Record<SatelliteMode, string>> = {
     nominal: "Nominal",
     safe: "Safe mode",
     imaging: "Imaging",
+};
+
+export const chargeLabels: Record<ChargeState, string> = {
+    charging: "Charging",
+    draining: "Draining",
 };
 
 export const passResultLabels: Record<PassResult, string> = {

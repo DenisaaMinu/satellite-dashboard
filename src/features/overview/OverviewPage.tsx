@@ -7,16 +7,18 @@ import { ValueRow } from "../../components/ValueRow/ValueRow";
 import type { TelemetryValue } from "../../types/telemetry";
 import {
     contactLabels,
+    formatCameraToSun,
     formatShortAge,
     formatSigned,
-    formatTimeUntil,
+    formatSunlight,
+    formatValue,
     isStale,
+    labelOrNoData,
     onOffLabels,
     oscsLabels,
     sailLabels,
-    sunlightLabels,
 } from "../../utils/format";
-import { toProblemStatus, worstStatus } from "../../utils/status";
+import { summarizeValues, toProblemStatus, worstStatus } from "../../utils/status";
 
 import styles from "./OverviewPage.module.css";
 
@@ -32,32 +34,6 @@ interface TelemetryRowProps {
     item: OverviewRow;
 }
 
-// A telemetry value plus the text to show instead of the number
-type SummaryValue = TelemetryValue & { displayValue: string };
-
-// Turns several values (like the 6 solar panels) into one row:
-// the text shows lowest – highest, the marker shows the hottest.
-function summarizePanels(label: string, panels: TelemetryValue[]): SummaryValue {
-    // 1. Only the numbers: [31.5, 8.0, 22.4, ...]
-    const temperatures = panels
-        .map((panel) => panel.value)
-        .filter((temperature) => temperature !== null);
-
-    // 2. Lowest and highest
-    const lowest = Math.min(...temperatures);
-    const highest = Math.max(...temperatures);
-
-    // 3. The panel object that has the highest temperature
-    const hottest = panels.find((panel) => panel.value === highest) ?? panels[0];
-
-    return {
-        ...hottest, // copies unit, range, measuredAt, receivedAt, value
-        label,
-        displayValue: `${lowest.toFixed(1)} – ${highest.toFixed(1)}`,
-        status: worstStatus(panels) ?? "normal",
-    };
-}
-
 // Turns one telemetry value into a ValueRow.
 // Words (like "off") become a pill, numbers get value + unit + range bar.
 function TelemetryRow({ item }: TelemetryRowProps) {
@@ -66,6 +42,11 @@ function TelemetryRow({ item }: TelemetryRowProps) {
         ? formatShortAge(item.measuredAt, now)
         : undefined;
 
+    // Nothing received yet: show "No data" instead of an empty row (no unit, no range bar)
+    if (item.value === null) {
+        return <ValueRow label={item.label} displayValue={item.displayValue ?? "No data"} textValue />;
+    }
+
     if (typeof item.value === "string") {
         return <ValueRow label={item.label} pill={item.status} displayValue={item.displayValue} />;
     }
@@ -73,7 +54,7 @@ function TelemetryRow({ item }: TelemetryRowProps) {
     return (
         <ValueRow
             label={item.label}
-            value={item.value ?? undefined}
+            value={item.value}
             unit={item.unit}
             status={toProblemStatus(item.status)}
             range={item.range}
@@ -96,17 +77,14 @@ export function OverviewPage() {
 
     if (!overview || !power || !thermal || !payload || !orbit || !comms || !attitude) return null; // still loading
 
-    const magX = attitude.magnetometerX;
-    const magY = attitude.magnetometerY;
-    const magZ = attitude.magnetometerZ;
+    const magnetometer = [attitude.magnetometerX, attitude.magnetometerY, attitude.magnetometerZ];
+    const magnetometerMissing = magnetometer.some((axis) => axis.value === null);
     const contact = comms.groundStationContact;
     const signal = comms.signalStrength;
     const camera = payload.camera;
     const oscs = payload.oscs;
     const sail = overview.deorbitSail;
     const sunlight = orbit.sunlight;
-    // "shadow in 23 min" when in sunlight, "sunlight in 23 min" when in shadow
-    const nextChange = sunlight.value === "sunlight" ? "shadow" : "sunlight";
 
     // One entry per card, values in the same order as Figma
     const cards: OverviewCard[] = [
@@ -127,7 +105,7 @@ export function OverviewPage() {
                 thermal.battery2Temperature,
                 thermal.flightComputerTemperature,
                 payload.payloadTemperature,
-                summarizePanels("Solar panel temperatures", thermal.solarPanelTemperatures),
+                summarizeValues("Solar panel temperatures", thermal.solarPanelTemperatures, 1),
             ],
         },
         {
@@ -138,10 +116,14 @@ export function OverviewPage() {
                 attitude.reactionWheelSpeed,
                 // Figma shows the 3 axes in one line: "21.4 / -8.7 / 35.2 µT"
                 {
-                    ...magX,
+                    ...magnetometer[0],
                     label: "Magnetometer X, Y, Z",
-                    displayValue: `${magX.value} / ${magY.value} / ${magZ.value}`,
-                    status: worstStatus([magX, magY, magZ]) ?? "normal",
+                    // No "µT" after "No data"
+                    unit: magnetometerMissing ? undefined : magnetometer[0].unit,
+                    displayValue: magnetometerMissing
+                        ? "No data"
+                        : magnetometer.map((axis) => axis.value?.toFixed(1)).join(" / "),
+                    status: worstStatus(magnetometer) ?? "normal",
                     textValue: true,
                 },
             ],
@@ -150,7 +132,7 @@ export function OverviewPage() {
             title: "Communications",
             values: [
                 // pill text "No contact" instead of the status word "Standby"
-                { ...contact, displayValue: contact.value ? contactLabels[contact.value] : undefined },
+                { ...contact, displayValue: labelOrNoData(contact.value, contactLabels) },
                 // "+6" like Figma: the + shows it is above the ground station minimum
                 { ...signal, displayValue: signal.value !== null ? formatSigned(signal.value, 0) : undefined },
                 // Figma shows the downlink rate without a range bar
@@ -169,11 +151,11 @@ export function OverviewPage() {
                     ...payload.photosTaken,
                     label: payload.camera.label,
                     unit: undefined,
-                    displayValue: `${camera.value ? onOffLabels[camera.value] : "No data"} · ${payload.photosTaken.value} photos`,
+                    displayValue: `${labelOrNoData(camera.value, onOffLabels)} · ${formatValue(payload.photosTaken, 0)}`,
                     textValue: true,
                 },
                 // pill text "Idle" instead of the status word "Standby"
-                { ...oscs, displayValue: oscs.value ? oscsLabels[oscs.value] : undefined },
+                { ...oscs, displayValue: labelOrNoData(oscs.value, oscsLabels) },
             ],
         },
         {
@@ -185,20 +167,17 @@ export function OverviewPage() {
     const tiles = [
         {
             label: payload.cameraToSun.label,
-            // TODO: warning text ("not pointing at the Sun"), angle limit to confirm
-            value: `${payload.cameraToSun.value}°`,
+            value: formatCameraToSun(payload.cameraToSun),
             status: payload.cameraToSun.status,
         },
         {
             label: sail.label,
-            value: sail.value ? sailLabels[sail.value] : "No data",
+            value: labelOrNoData(sail.value, sailLabels),
             status: sail.status,
         },
         {
             label: "Sunlight",
-            value: sunlight.value
-                ? `${sunlightLabels[sunlight.value]} · ${nextChange} in ${formatTimeUntil(orbit.nextSunlightChange, now)}`
-                : "No data",
+            value: formatSunlight(sunlight.value, orbit.nextSunlightChange, now),
             status: sunlight.status,
         },
     ];

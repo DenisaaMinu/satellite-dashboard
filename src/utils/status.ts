@@ -34,3 +34,33 @@ export function worstStatus(values: TelemetryValue<number | string>[]): ProblemS
     if (values.some((item) => item.status === "caution")) return "caution";
     return undefined;
 }
+
+/** A telemetry value plus the text to show instead of the number */
+type SummaryValue = TelemetryValue & { displayValue: string };
+
+/**
+ * Turns several values (like the 6 solar panels) into one row:
+ * the text shows lowest – highest, the marker shows the highest.
+ */
+export function summarizeValues(label: string, values: TelemetryValue[], decimals: number): SummaryValue {
+    // 1. Only the numbers, without the missing ones: [31.5, 8.0, 22.4, ...]
+    const numbers = values
+        .map((item) => item.value)
+        .filter((number) => number !== null);
+
+    // 2. Lowest and highest
+    const lowest = Math.min(...numbers);
+    const highest = Math.max(...numbers);
+
+    // 3. The value that has the highest number
+    const highestValue = values.find((item) => item.value === highest) ?? values[0];
+
+    return {
+        ...highestValue, // copies unit, range, measuredAt, receivedAt, value
+        label,
+        displayValue: numbers.length === 0
+            ? "No data"
+            : `${lowest.toFixed(decimals)} – ${highest.toFixed(decimals)}`,
+        status: worstStatus(values) ?? "normal",
+    };
+}
