@@ -4,6 +4,7 @@
 // Values and units come from Appendix 5 (Satellite Dashboard Values).
 
 import type {
+    ChargeState,
     ContactState,
     IsoTime,
     OnOff,
@@ -15,8 +16,6 @@ import type {
     TelemetryValue,
 } from "./telemetry";
 
-// ---------- Denisa ----------
-
 /**
  * Only the Overview's own values. The cards and the other tiles reuse
  * the other tabs' data (camera to Sun from payload, sunlight from orbit).
@@ -25,7 +24,30 @@ export interface OverviewTelemetry {
     satelliteMode: TelemetryValue<SatelliteMode>;
     deorbitSail: TelemetryValue<SailState>;
 }
-export type PowerTelemetry = Record<string, TelemetryValue<number | string>>;
+export interface PowerTelemetry {
+    /** V */
+    battery1Voltage: TelemetryValue;
+    /** V */
+    battery2Voltage: TelemetryValue;
+    /** %, how full the batteries are */
+    stateOfCharge: TelemetryValue;
+    /** Charging or draining */
+    chargingState: TelemetryValue<ChargeState>;
+    /** A */
+    solarArrayCurrent: TelemetryValue;
+    batteryHeater: TelemetryValue<OnOff>;
+    /** W, everything the satellite uses together */
+    totalPowerUse: TelemetryValue;
+    /** V, 8 cells */
+    cellVoltages: TelemetryValue[];
+    /** Lowest and highest during the last orbit, one per row of the table */
+    battery1VoltageLastOrbit: MinMax;
+    battery2VoltageLastOrbit: MinMax;
+    stateOfChargeLastOrbit: MinMax;
+    solarArrayCurrentLastOrbit: MinMax;
+    totalPowerUseLastOrbit: MinMax;
+    cellVoltagesLastOrbit: MinMax;
+}
 
 export interface ThermalTelemetry {
     battery1Temperature: TelemetryValue;
@@ -47,8 +69,6 @@ export interface AttitudeTelemetry {
     magnetometerY: TelemetryValue;
     magnetometerZ: TelemetryValue;
 }
-
-// ---------- Petros ----------
 
 export interface CommunicationsTelemetry {
     groundStationContact: TelemetryValue<ContactState>;

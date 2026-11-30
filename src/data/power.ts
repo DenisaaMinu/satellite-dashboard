@@ -1,6 +1,5 @@
 // Mock data for the Power tab. Example data, not real satellite values.
-// Values follow the Figma "2 alerts" story (Overview · 2 alerts and the Power tab).
-// TODO for the Power tab: charging or draining, total power use (11.7-17.5 W), cell voltages (3.0-4.0 V)
+// Values follow the Figma "Power tab · 2 alerts" design.
 import type { PowerTelemetry } from "../types/tabs";
 import { lastPass } from "./time";
 
@@ -49,4 +48,38 @@ export const powerMock: PowerTelemetry = {
         status: "off",
         ...lastPass,
     },
+    chargingState: {
+        label: "Battery",
+        value: "charging",
+        status: "normal",
+        ...lastPass,
+    },
+    totalPowerUse: {
+        label: "Total power use",
+        value: 14.2,
+        unit: "W",
+        status: "normal",
+        // Normally 11.7-17.5 W: confirmed, but that is the typical use, not a limit. So no range bar.
+        ...lastPass,
+    },
+    // Safe 3.0-4.0 V per cell: confirmed. No caution zone, so caution = safe.
+    // Figma shows 3.62 – 3.68 V, so the lowest is 3.62 and the highest 3.68; the 6 in between are made up.
+    // Bar ends (2.5 to 4.5 V): our choice, only for the display.
+    cellVoltages: [
+        { label: "Cell 1", value: 3.65, unit: "V", status: "normal", range: { min: 2.5, max: 4.5, safe: { min: 3, max: 4 }, caution: { min: 3, max: 4 } }, ...lastPass },
+        { label: "Cell 2", value: 3.62, unit: "V", status: "normal", range: { min: 2.5, max: 4.5, safe: { min: 3, max: 4 }, caution: { min: 3, max: 4 } }, ...lastPass },
+        { label: "Cell 3", value: 3.66, unit: "V", status: "normal", range: { min: 2.5, max: 4.5, safe: { min: 3, max: 4 }, caution: { min: 3, max: 4 } }, ...lastPass },
+        { label: "Cell 4", value: 3.64, unit: "V", status: "normal", range: { min: 2.5, max: 4.5, safe: { min: 3, max: 4 }, caution: { min: 3, max: 4 } }, ...lastPass },
+        { label: "Cell 5", value: 3.68, unit: "V", status: "normal", range: { min: 2.5, max: 4.5, safe: { min: 3, max: 4 }, caution: { min: 3, max: 4 } }, ...lastPass },
+        { label: "Cell 6", value: 3.63, unit: "V", status: "normal", range: { min: 2.5, max: 4.5, safe: { min: 3, max: 4 }, caution: { min: 3, max: 4 } }, ...lastPass },
+        { label: "Cell 7", value: 3.67, unit: "V", status: "normal", range: { min: 2.5, max: 4.5, safe: { min: 3, max: 4 }, caution: { min: 3, max: 4 } }, ...lastPass },
+        { label: "Cell 8", value: 3.65, unit: "V", status: "normal", range: { min: 2.5, max: 4.5, safe: { min: 3, max: 4 }, caution: { min: 3, max: 4 } }, ...lastPass },
+    ],
+    // Lowest and highest during the last orbit (Figma table)
+    battery1VoltageLastOrbit: { lowest: 12.3, highest: 15.9 },
+    battery2VoltageLastOrbit: { lowest: 13.1, highest: 15.8 },
+    stateOfChargeLastOrbit: { lowest: 61, highest: 92 },
+    solarArrayCurrentLastOrbit: { lowest: 0, highest: 2.6 },
+    totalPowerUseLastOrbit: { lowest: 11.9, highest: 17.1 },
+    cellVoltagesLastOrbit: { lowest: 3.3, highest: 3.98 },
 };
