@@ -1,0 +1,4 @@
+/* The "Now" value in the status colour, only for problems (same as the cards in ValueRow) */
+.caution { color: var(--status-caution); }
+.serious { color: var(--status-serious); }
+.critical { color: var(--status-critical); }
