@@ -15,6 +15,7 @@ import type {
     SunlightState,
     TelemetryValue,
 } from "../types/telemetry";
+import type { MinMax } from "../types/tabs";
 
 const MS_PER_MINUTE = 60_000;
 
@@ -97,13 +98,29 @@ export function labelOrNoData<T extends string>(value: T | null, labels: Record<
     return value ? labels[value] : "No data";
 }
 
+/** "12.3" + "V" -> "12.3 V". Like Figma: no space before °. Used by the helpers below. */
+function withUnit(text: string, unit: string | undefined): string {
+    if (!unit) return text;
+    return unit === "°" ? `${text}°` : `${text} ${unit}`;
+}
+
 /** "12.3 V", "64°", or "No data" */
 export function formatValue(item: TelemetryValue, decimals: number): string {
     // === null, not !item.value: 0 is a real value (like 0.0 A at night)
     if (item.value === null) return "No data";
-    const number = item.value.toFixed(decimals);
-    if (!item.unit) return number;
-    return item.unit === "°" ? `${number}°` : `${number} ${item.unit}`;
+    return withUnit(item.value.toFixed(decimals), item.unit);
+}
+
+/** "12.3 / 15.9 V" */
+export function formatMinMax(minMax: MinMax, unit: string | undefined, decimals: number): string {
+    return withUnit(`${minMax.lowest.toFixed(decimals)} / ${minMax.highest.toFixed(decimals)}`, unit);
+}
+
+/** "12.0 – 16.0 V", or undefined when the value has no safe range */
+export function formatSafeRange(item: TelemetryValue, decimals: number): string | undefined {
+    const safe = item.range?.safe;
+    if (!safe) return undefined;
+    return withUnit(`${safe.min.toFixed(decimals)} – ${safe.max.toFixed(decimals)}`, item.unit);
 }
 
 // Figma only shows the normal text. The caution and critical texts are our own words.
