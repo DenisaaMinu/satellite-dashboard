@@ -1,43 +1,36 @@
-import { getPower, getOrbit } from "../../api/telemetry";
+import { getOrbit, getPasses, getPassSchedule, getPower, getPowerHistory } from "../../api/telemetry";
 import { useApi } from "../../api/useApi";
 import { useNow } from "../../api/useNow";
-import { StatusBadge } from "../../components/StatusBadge/StatusBadge";
+import { ChartLegend } from "../../components/ChartLegend/ChartLegend";
+import { LineChart, type ChartLimit } from "../../components/LineChart/LineChart";
 import { TabPage } from "../../components/TabPage/TabPage";
-import { ValueTable, type ValueTableRow } from "../../components/ValueTable/ValueTable";
-import type { MinMax } from "../../types/tabs";
-import type { TelemetryValue } from "../../types/telemetry";
-import {
-    chargeLabels,
-    formatMinMax,
-    formatSafeRange,
-    formatSunlight,
-    formatValue,
-    labelOrNoData,
-    onOffLabels,
-} from "../../utils/format";
+import { ValueCard } from "../../components/ValueCard/ValueCard";
+import { ValueTable } from "../../components/ValueTable/ValueTable";
+import { toValueTableRow, type TableValue } from "../../components/ValueTable/tableValue";
+import { chargeLabels, formatSafeRange, formatSunlight, labelOrNoData, onOffLabels } from "../../utils/format";
 import { summarizeValues } from "../../utils/status";
 
-/** What is different per row of the table. The rest is the same for every row (see the map). */
-interface PowerRow {
-    item: TelemetryValue;
-    lastOrbit: MinMax;
-    decimals: number;
-    safeRange?: string;
-    /** Text instead of the single value, e.g. "3.62 – 3.68 V" for the cells */
-    now?: string;
-}
+/** V. Confirmed, but not in the data yet, so it lives here (used by the table and the chart). */
+const BATTERY_CUT_OFF = 10.3;
 
-/** "12.0 – 16.0 V" -> "12.0 – 16.0 V (cut-off 10.3 V)". The cut-off is not in the data yet. */
+/** Bottom and top of the chart's y-axis: our choice, only for the display */
+const CHART_Y_MIN = 9.5;
+const CHART_Y_MAX = 17;
+
+/** "12.0 – 16.0 V" -> "12.0 – 16.0 V (cut-off 10.3 V)" */
 function withCutOff(safeRange: string | undefined): string | undefined {
-    return safeRange && `${safeRange} (cut-off 10.3 V)`;
+    return safeRange && `${safeRange} (cut-off ${BATTERY_CUT_OFF} V)`;
 }
 
 export function PowerPage() {
     const power = useApi(getPower);
     const orbit = useApi(getOrbit);
+    const history = useApi(getPowerHistory);
+    const passes = useApi(getPasses);
+    const schedule = useApi(getPassSchedule);
     const now = useNow(); // live, re-renders every second
 
-    if (!power || !orbit) return null; // still loading
+    if (!power || !orbit || !history || !passes || !schedule) return null; // still loading
 
     const sunlight = orbit.sunlight;
     const charge = power.chargingState;
@@ -70,7 +63,7 @@ export function PowerPage() {
 
     // The limits come from the data, so the table and the range bars can never disagree.
     // Only what is not in the data is typed here.
-    const tableRows: PowerRow[] = [
+    const tableValues: TableValue[] = [
         {
             item: battery1Voltage,
             lastOrbit: power.battery1VoltageLastOrbit,
@@ -111,18 +104,53 @@ export function PowerPage() {
         },
     ];
 
-    // What is the same for every row
-    const rows: ValueTableRow[] = tableRows.map((row) => ({
-        label: row.item.label,
-        now: row.now ?? formatValue(row.item, row.decimals),
-        nowStatus: row.item.status,
-        safeRange: row.safeRange,
-        lowestHighest: formatMinMax(row.lastOrbit, row.item.unit, row.decimals),
-        status: <StatusBadge status={row.item.status} variant="quiet" />,
-    }));
+    const rows = tableValues.map(toValueTableRow);
+
+    // Chart lines from the data: both batteries have the same safe range
+    const batterySafe = battery1Voltage.range?.safe;
+    const chartLimits: ChartLimit[] = [
+        { value: BATTERY_CUT_OFF, label: `Battery cut-off ${BATTERY_CUT_OFF} V`, tone: "critical", style: "dotted" },
+    ];
+    if (batterySafe) {
+        chartLimits.push(
+            { value: batterySafe.max, label: `Safe maximum ${batterySafe.max.toFixed(1)} V`, tone: "critical" },
+            { value: batterySafe.min, label: `Safe minimum ${batterySafe.min.toFixed(1)} V`, tone: "critical" },
+        );
+    }
 
     return (
         <TabPage title="Power" tiles={tiles}>
+            <ValueCard title="Battery 1 and 2 voltage over time" subtitle="Last 3 orbits (about 5 hours)">
+                <LineChart
+                    series={[
+                        { label: battery1Voltage.label, points: history.battery1Voltage, status: battery1Voltage.status },
+                        {
+                            label: battery2Voltage.label,
+                            points: history.battery2Voltage,
+                            style: "dashed",
+                            status: battery2Voltage.status,
+                        },
+                    ]}
+                    yMin={CHART_Y_MIN}
+                    yMax={CHART_Y_MAX}
+                    yStep={2}
+                    unit="V"
+                    safeBand={batterySafe}
+                    limits={chartLimits}
+                    passes={passes}
+                    nextPassStart={schedule.nextPassStart}
+                />
+                <ChartLegend
+                    items={[
+                        { swatch: "line", label: "Battery 1" },
+                        { swatch: "line-dashed", label: "Battery 2" },
+                        { swatch: "pass", label: "Pass over the ground station: data arrives" },
+                        { swatch: "limit-critical", label: "Safe range" },
+                        { swatch: "limit-dotted", label: "Battery cut-off" },
+                    ]}
+                />
+            </ValueCard>
+
             <ValueTable
                 rows={rows}
                 lowestHighestHeader="Lowest / highest last orbit"
