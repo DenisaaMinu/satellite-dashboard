@@ -89,6 +89,22 @@ export interface AttitudeTelemetry {
     magnetometerX: TelemetryValue;
     magnetometerY: TelemetryValue;
     magnetometerZ: TelemetryValue;
+    /** Lowest and highest during the last orbit, one per row of the table */
+    bodyRateLastOrbit: MinMax;
+    pointingErrorLastOrbit: MinMax;
+    reactionWheelSpeedLastOrbit: MinMax;
+    /** Over all 3 axes */
+    magnetometerLastOrbit: MinMax;
+}
+
+/** Each Attitude control value over the last 3 orbits, oldest first. For the chart on the Attitude control tab. */
+export interface AttitudeHistory {
+    bodyRate: TimePoint[];
+    pointingError: TimePoint[];
+    reactionWheelSpeed: TimePoint[];
+    magnetometerX: TimePoint[];
+    magnetometerY: TimePoint[];
+    magnetometerZ: TimePoint[];
 }
 
 export interface CommunicationsTelemetry {

@@ -6,6 +6,7 @@
 import type { Alert } from "../types/alerts";
 import type { Pass } from "../types/telemetry";
 import type {
+    AttitudeHistory,
     AttitudeTelemetry,
     CommunicationsTelemetry,
     OrbitTelemetry,
@@ -21,7 +22,7 @@ import type {
 import { overviewMock } from "../data/overview";
 import { powerHistoryMock, powerMock } from "../data/power";
 import { thermalHistoryMock, thermalMock } from "../data/thermal";
-import { attitudeMock } from "../data/attitude";
+import { attitudeHistoryMock, attitudeMock } from "../data/attitude";
 import { communicationsMock } from "../data/communications";
 import { payloadMock, storageHistoryMock } from "../data/payload";
 import { orbitMock } from "../data/orbit";
@@ -97,6 +98,11 @@ export async function getPasses(): Promise<Pass[]> {
 /** Battery 1 and 2 voltage over the last 3 orbits, oldest first */
 export async function getPowerHistory(): Promise<PowerHistory> {
     return powerHistoryMock;
+}
+
+/** Each Attitude control value over the last 3 orbits, oldest first */
+export async function getAttitudeHistory(): Promise<AttitudeHistory> {
+    return attitudeHistoryMock;
 }
 
 /** Each temperature over the last 3 orbits, oldest first */
