@@ -45,8 +45,10 @@ export const payloadMock: PayloadTelemetry = {
         label: "Payload temperature",
         value: 12.1,
         unit: "°C",
-        // TODO: safe range still to confirm with the camera team, so this value is not checked yet.
         status: "normal",
+        // Safe -40 to 70 °C: confirmed (component rating of the camera, not a mission limit).
+        // No caution zone, so caution = safe. Bar ends (-60 to 90 °C): our choice, only for the display.
+        range: { min: -60, max: 90, safe: { min: -40, max: 70 }, caution: { min: -40, max: 70 } },
         // Measured 3 hours before the last pass, so the dashboard shows it as stale
         measuredAt: demoTime("2026-11-24T09:04:00Z"),
         receivedAt: lastPass.receivedAt,
