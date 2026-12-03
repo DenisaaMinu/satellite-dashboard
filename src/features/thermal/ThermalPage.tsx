@@ -4,7 +4,7 @@ import { useApi } from "../../api/useApi";
 import { useNow } from "../../api/useNow";
 import { ChartLegend } from "../../components/ChartLegend/ChartLegend";
 import { LineChart } from "../../components/LineChart/LineChart";
-import { chartAxis, legendItems, limitLines } from "../../components/LineChart/chartHelpers";
+import { legendItems, singleValueChart } from "../../components/LineChart/chartHelpers";
 import { StatusBadge } from "../../components/StatusBadge/StatusBadge";
 import { TabPage } from "../../components/TabPage/TabPage";
 import { ValueCard } from "../../components/ValueCard/ValueCard";
@@ -18,6 +18,7 @@ import {
     isStale,
     labelOrNoData,
     onOffLabels,
+    STALE_DATA_NOTE,
 } from "../../utils/format";
 import type { ThermalHistory } from "../../types/tabs";
 import type { TelemetryValue } from "../../types/telemetry";
@@ -126,10 +127,7 @@ export function ThermalPage() {
         solarPanelTemperatures: solarPanels,
         reactionWheelTemperature,
     };
-    const chartItem = chartItems[selected];
-
-    const chartPoints = history[selected];
-    const chartLimits = limitLines(chartItem, 0);
+    const chart = singleValueChart(chartItems[selected], history[selected], 0);
 
     // From the clicked row back to its line: the row with the same label as one of the chart items
     function showInChart(row: ValueTableRow) {
@@ -141,19 +139,19 @@ export function ThermalPage() {
         <TabPage
             title="Thermal"
             tiles={tiles}
-            footnote={'Stale data is shown in grey with its age, never in green: green means "known to be good now".'}
+            footnote={STALE_DATA_NOTE}
         >
-            <ValueCard title={`${chartItem.label} over time`} subtitle="Last 3 orbits (about 5 hours)">
+            <ValueCard title={chart.title} subtitle="Last 3 orbits (about 5 hours)">
                 <LineChart
-                    series={[{ label: chartItem.label, points: chartPoints, status: chartItem.status, showDot: true }]}
-                    {...chartAxis(chartItem, chartPoints)}
-                    unit={chartItem.unit ?? ""}
-                    safeBand={chartItem.range?.safe}
-                    limits={chartLimits}
+                    series={chart.series}
+                    {...chart.axis}
+                    unit={chart.unit}
+                    safeBand={chart.safeBand}
+                    limits={chart.limits}
                     passes={passes}
                     nextPassStart={schedule.nextPassStart}
                 />
-                <ChartLegend items={legendItems([{ swatch: "line", label: "Measured on board" }], chartLimits)} />
+                <ChartLegend items={legendItems(chart.legendLines, chart.limits)} />
             </ValueCard>
 
             <ValueTable
@@ -161,8 +159,8 @@ export function ThermalPage() {
                 lowestHighestHeader="Lowest / highest last orbit"
                 caption="Thermal values"
                 onRowClick={showInChart}
-                isRowSelected={(row) => row.label === chartItem.label}
-                showing={chartItem.label}
+                isRowSelected={(row) => chart.selectedLabels.includes(row.label)}
+                showing={chart.showing}
             />
         </TabPage>
     );

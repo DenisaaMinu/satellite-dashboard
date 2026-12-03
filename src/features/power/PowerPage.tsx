@@ -2,16 +2,16 @@ import { useState } from "react";
 import { getOrbit, getPasses, getPassSchedule, getPower, getPowerHistory } from "../../api/telemetry";
 import { useApi } from "../../api/useApi";
 import { useNow } from "../../api/useNow";
-import { ChartLegend, type LegendItem } from "../../components/ChartLegend/ChartLegend";
-import { LineChart, type ChartLimit, type ChartSeries } from "../../components/LineChart/LineChart";
-import { chartAxis, legendItems, limitLines } from "../../components/LineChart/chartHelpers";
+import { ChartLegend } from "../../components/ChartLegend/ChartLegend";
+import { LineChart, type ChartLimit } from "../../components/LineChart/LineChart";
+import { legendItems, singleValueChart, type ChartSetup } from "../../components/LineChart/chartHelpers";
 import { TabPage } from "../../components/TabPage/TabPage";
 import { ValueCard } from "../../components/ValueCard/ValueCard";
 import { ValueTable, type ValueTableRow } from "../../components/ValueTable/ValueTable";
 import { toValueTableRow, type TableValue } from "../../components/ValueTable/tableValue";
 import { chargeLabels, formatSafeRange, formatSummary, formatSunlight, labelOrNoData, onOffLabels } from "../../utils/format";
 import type { PowerHistory } from "../../types/tabs";
-import type { Limits, TelemetryValue } from "../../types/telemetry";
+import type { TelemetryValue } from "../../types/telemetry";
 import { summarizeValues } from "../../utils/status";
 
 /** V. Confirmed, but not in the data yet, so it lives here (used by the table and the chart). */
@@ -24,20 +24,6 @@ const BATTERY_CHART_Y_MAX = 17;
 /** What the chart shows: both batteries together, or one of the other values */
 type PowerChart = "batteries" | Exclude<keyof PowerHistory, "battery1Voltage" | "battery2Voltage">;
 
-/** Everything the chart card needs for what is selected */
-interface ChartSetup {
-    title: string;
-    /** For "now showing: …" above the table */
-    showing: string;
-    /** The table rows that are highlighted */
-    selectedLabels: string[];
-    series: ChartSeries[];
-    legendLines: LegendItem[];
-    limits: ChartLimit[];
-    axis: { yMin: number; yMax: number; yStep: number };
-    unit: string;
-    safeBand?: Limits;
-}
 
 /** "12.0 – 16.0 V" -> "12.0 – 16.0 V (cut-off 10.3 V)" */
 function withCutOff(safeRange: string | undefined): string | undefined {
@@ -171,18 +157,7 @@ export function PowerPage() {
         };
     } else {
         const { item, decimals, title } = singleCharts[selected];
-        const points = history[selected];
-        chart = {
-            title,
-            showing: item.label,
-            selectedLabels: [item.label],
-            series: [{ label: item.label, points, status: item.status, showDot: true }],
-            legendLines: [{ swatch: "line", label: "Measured on board" }],
-            limits: limitLines(item, decimals),
-            axis: chartAxis(item, points),
-            unit: item.unit ?? "",
-            safeBand: item.range?.safe,
-        };
+        chart = singleValueChart(item, history[selected], decimals, title);
     }
 
     // From the clicked row to what the chart shows: a battery row shows both batteries
