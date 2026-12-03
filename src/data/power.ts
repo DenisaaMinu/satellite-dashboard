@@ -1,6 +1,7 @@
 // Mock data for the Power tab. Example data, not real satellite values.
 // Values follow the Figma "Power tab · 2 alerts" design.
-import type { PowerTelemetry } from "../types/tabs";
+import type { PowerHistory, PowerTelemetry } from "../types/tabs";
+import { zigzag } from "./history";
 import { lastPass } from "./time";
 
 export const powerMock: PowerTelemetry = {
@@ -82,4 +83,35 @@ export const powerMock: PowerTelemetry = {
     solarArrayCurrentLastOrbit: { lowest: 0, highest: 2.6 },
     totalPowerUseLastOrbit: { lowest: 11.9, highest: 17.1 },
     cellVoltagesLastOrbit: { lowest: 3.3, highest: 3.98 },
+};
+
+// The last orbit (10:29-12:04) matches the table, the newest values match the cards.
+// Battery 1 drops to 12.3 V at the end: close to the safe minimum (the warning in Figma).
+export const powerHistoryMock: PowerHistory = {
+    battery1Voltage: zigzag([
+        ["07:00", 13.7], ["08:00", 15.6], ["08:35", 13.6], ["09:35", 15.6],
+        ["10:10", 13.6], ["11:10", 15.9], ["12:04", 12.3],
+    ]),
+    battery2Voltage: zigzag([
+        ["07:00", 13.9], ["07:50", 15.5], ["08:30", 13.5], ["09:25", 15.5],
+        ["10:05", 13.5], ["11:00", 15.8], ["11:45", 13.1], ["12:04", 14.5],
+    ]),
+    stateOfCharge: zigzag([
+        ["07:00", 75], ["08:00", 92], ["08:35", 70], ["09:35", 92],
+        ["10:10", 70], ["11:10", 92], ["12:04", 61],
+    ]),
+    // 0 A in the shadow of the Earth, up to 2.6 A in sunlight
+    solarArrayCurrent: zigzag([
+        ["07:00", 2.4], ["07:55", 2.5], ["08:00", 0], ["08:30", 0], ["08:35", 2.4],
+        ["09:25", 2.5], ["09:30", 0], ["10:00", 0], ["10:05", 2.3], ["10:25", 2.4],
+        ["10:30", 0], ["11:00", 0], ["11:05", 2.6], ["11:40", 2.2], ["12:04", 1.8],
+    ]),
+    totalPowerUse: zigzag([
+        ["07:00", 13], ["07:40", 16.5], ["08:20", 12.2], ["09:10", 16.8], ["10:00", 12],
+        ["10:40", 11.9], ["11:20", 17.1], ["12:04", 14.2],
+    ]),
+    cellVoltages: zigzag([
+        ["07:00", 3.6], ["08:00", 3.95], ["08:35", 3.45], ["09:35", 3.96], ["10:10", 3.4],
+        ["10:40", 3.3], ["11:10", 3.98], ["12:04", 3.62],
+    ]),
 };
