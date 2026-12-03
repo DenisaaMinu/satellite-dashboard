@@ -7,6 +7,7 @@ import { ValueRow } from "../../components/ValueRow/ValueRow";
 import type { TelemetryValue } from "../../types/telemetry";
 import {
     contactLabels,
+    formatAxes,
     formatCameraToSun,
     formatShortAge,
     formatSigned,
@@ -120,9 +121,7 @@ export function OverviewPage() {
                     label: "Magnetometer X, Y, Z",
                     // No "µT" after "No data"
                     unit: magnetometerMissing ? undefined : magnetometer[0].unit,
-                    displayValue: magnetometerMissing
-                        ? "No data"
-                        : magnetometer.map((axis) => axis.value?.toFixed(1)).join(" / "),
+                    displayValue: formatAxes(magnetometer, 1),
                     status: worstStatus(magnetometer) ?? "normal",
                     textValue: true,
                 },

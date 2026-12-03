@@ -36,7 +36,7 @@ export function worstStatus(values: TelemetryValue<number | string>[]): ProblemS
 }
 
 /** A telemetry value plus the text to show instead of the number */
-type SummaryValue = TelemetryValue & { displayValue: string };
+export type SummaryValue = TelemetryValue & { displayValue: string };
 
 /**
  * Turns several values (like the 6 solar panels) into one row:

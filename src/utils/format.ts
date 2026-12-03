@@ -16,6 +16,7 @@ import type {
     TelemetryValue,
 } from "../types/telemetry";
 import type { MinMax } from "../types/tabs";
+import type { SummaryValue } from "./status";
 
 const MS_PER_MINUTE = 60_000;
 
@@ -73,6 +74,9 @@ export function passMinutes(start: IsoTime, end: IsoTime): number {
  */
 export const STALE_AFTER_MINUTES = 95;
 
+/** Footnote under the detail tabs that can show stale values (Figma) */
+export const STALE_DATA_NOTE = 'Stale data is shown in grey with its age, never in green: green means "known to be good now".';
+
 export function isStale(measuredAt: IsoTime, receivedAt: IsoTime): boolean {
     return minutesBetween(measuredAt, receivedAt) > STALE_AFTER_MINUTES;
 }
@@ -121,6 +125,24 @@ export function formatSafeRange(item: TelemetryValue, decimals: number): string 
     const safe = item.range?.safe;
     if (!safe) return undefined;
     return withUnit(`${safe.min.toFixed(decimals)} – ${safe.max.toFixed(decimals)}`, item.unit);
+}
+
+/** Several values as one: "8.0 – 31.5 °C" (from summarizeValues), or "No data" */
+export function formatSummary(summary: SummaryValue): string {
+    if (summary.value === null) return "No data";
+    return withUnit(summary.displayValue, summary.unit);
+}
+
+/** Several axes in one line, without the unit: "21.4 / -8.7 / 35.2", or "No data" when one is missing */
+export function formatAxes(axes: TelemetryValue[], decimals: number): string {
+    if (axes.some((axis) => axis.value === null)) return "No data";
+    return axes.map((axis) => axis.value?.toFixed(decimals)).join(" / ");
+}
+
+/** "Nominal", or the satellite's own text for a mode we have no label for, or "No data" */
+export function formatMode(mode: SatelliteMode | null): string {
+    if (!mode) return "No data";
+    return modeLabels[mode] ?? mode;
 }
 
 // Figma only shows the normal text. The caution and critical texts are our own words.
