@@ -1,12 +1,50 @@
 // Helpers to set up a LineChart for one telemetry value. Not a component, so a separate file
 // (the react-refresh lint rule wants component files to export only components).
 import type { TimePoint } from "../../types/tabs";
-import type { TelemetryValue } from "../../types/telemetry";
+import type { Limits, TelemetryValue } from "../../types/telemetry";
 import type { LegendItem } from "../ChartLegend/ChartLegend";
-import type { ChartLimit } from "./LineChart";
+import type { ChartLimit, ChartSeries } from "./LineChart";
+
+/** Everything a chart card with clickable table rows needs for what is selected */
+export interface ChartSetup {
+    title: string;
+    /** For "now showing: …" above the table */
+    showing: string;
+    /** The table rows that are highlighted */
+    selectedLabels: string[];
+    series: ChartSeries[];
+    legendLines: LegendItem[];
+    limits: ChartLimit[];
+    axis: { yMin: number; yMax: number; yStep: number };
+    unit: string;
+    safeBand?: Limits;
+}
+
+/**
+ * A chart with one value: its line with a dot on the newest value,
+ * its own y-axis and its own limit lines (all from the data).
+ */
+export function singleValueChart(
+    item: TelemetryValue,
+    points: TimePoint[],
+    decimals: number,
+    title = `${item.label} over time`,
+): ChartSetup {
+    return {
+        title,
+        showing: item.label,
+        selectedLabels: [item.label],
+        series: [{ label: item.label, points, status: item.status, showDot: true }],
+        legendLines: [{ swatch: "line", label: "Measured on board" }],
+        limits: limitLines(item, decimals),
+        axis: chartAxis(item, points),
+        unit: item.unit ?? "",
+        safeBand: item.range?.safe,
+    };
+}
 
 /** Steps the y-axis numbers can have; the smallest one that gives at most MAX_TICKS numbers is used */
-const NICE_STEPS = [0.5, 1, 2, 5, 10, 20, 25, 40, 50, 100];
+const NICE_STEPS = [0.5, 1, 2, 5, 10, 20, 25, 40, 50, 100, 200, 250, 500, 1000, 2000, 5000];
 const MAX_TICKS = 8;
 
 /**
