@@ -30,6 +30,8 @@
 
 /* lines: a block with only a top border, moved to the middle */
 .line,
+.line-dashed,
+.limit-dotted,
 .limit-critical,
 .limit-caution,
 .limit-neutral {
@@ -38,6 +40,9 @@
 }
 
 .line { border-top: 2px solid var(--chart-line); }
+.line-dashed { border-top: 2px dashed var(--chart-line-secondary); }
+.line-dotted { border-top: 2px dotted var(--chart-line-secondary); }
+.limit-dotted { border-top: 1px dotted var(--status-critical); }
 .limit-critical { border-top: 1px dashed var(--status-critical); }
 .limit-caution { border-top: 1px dashed var(--status-caution); }
 .limit-neutral { border-top: 1px dashed var(--color-text-muted); }

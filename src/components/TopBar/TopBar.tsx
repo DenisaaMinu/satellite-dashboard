@@ -6,7 +6,7 @@ import { getCommunications, getOverview, getPassSchedule } from "../../api/telem
 import { useSimulation } from "../../api/simulation";
 import { useApi } from "../../api/useApi";
 import { useNow } from "../../api/useNow";
-import { formatAge, formatTimeUntil, formatUtcTime, modeLabels } from "../../utils/format";
+import { formatAge, formatMode, formatTimeUntil, formatUtcTime } from "../../utils/format";
 
 /** "12:12:30" in UTC */
 function formatUtcClock(date: Date): string {
@@ -23,9 +23,8 @@ export function TopBar() {
     // When the ground station last heard from the satellite
     const lastData = comms?.lastContact.value ?? undefined;
     const nextPass = schedule?.nextPassStart;
-    // The satellite can send modes we have no label for: then show its own text
-    const mode = overview?.satelliteMode.value;
-    const modeText = mode ? (modeLabels[mode] ?? mode) : "–";
+    // "–" while loading. formatMode shows the satellite's own text for a mode we have no label for.
+    const modeText = overview ? formatMode(overview.satelliteMode.value) : "–";
 
     // "–" while the data is still loading
     const infoItems = [

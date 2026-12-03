@@ -14,6 +14,7 @@ import { ValueCard } from "../../components/ValueCard/ValueCard";
 import { ValueTable, type ValueTableRow } from "../../components/ValueTable/ValueTable";
 import {
     formatAge,
+    formatCameraToSun,
     formatShortAge,
     formatUtcTime,
     isStale,
@@ -105,9 +106,7 @@ export function PayloadPage() {
                 { label: "Optical comm. (OSCS)", value: oscsText, status: oscs.status },
                 {
                     label: cameraToSun.label,
-                    value: `${cameraToSun.value}${cameraToSun.unit} · ${
-                        cameraToSun.status === "normal" ? "not pointing at the Sun" : "too close to the Sun"
-                    }`,
+                    value: formatCameraToSun(cameraToSun),
                     status: cameraToSun.status,
                 },
             ]}

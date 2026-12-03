@@ -2,6 +2,7 @@
 // All times are UTC, because operators work in UTC.
 
 import type {
+    ChargeState,
     ContactState,
     IsoTime,
     OnOff,
@@ -10,8 +11,12 @@ import type {
     RadioState,
     SailState,
     SatelliteMode,
+    Status,
     SunlightState,
+    TelemetryValue,
 } from "../types/telemetry";
+import type { MinMax } from "../types/tabs";
+import type { SummaryValue } from "./status";
 
 const MS_PER_MINUTE = 60_000;
 
@@ -69,6 +74,9 @@ export function passMinutes(start: IsoTime, end: IsoTime): number {
  */
 export const STALE_AFTER_MINUTES = 95;
 
+/** Footnote under the detail tabs that can show stale values (Figma) */
+export const STALE_DATA_NOTE = 'Stale data is shown in grey with its age, never in green: green means "known to be good now".';
+
 export function isStale(measuredAt: IsoTime, receivedAt: IsoTime): boolean {
     return minutesBetween(measuredAt, receivedAt) > STALE_AFTER_MINUTES;
 }
@@ -87,6 +95,75 @@ export function formatLatitude(lat: number): string {
 /** 4.6 -> "4.6° E", -60 -> "60.0° W" */
 export function formatLongitude(lon: number): string {
     return `${Math.abs(lon).toFixed(1)}° ${lon >= 0 ? "E" : "W"}`;
+}
+
+/** "Charging", or "No data" when nothing was received */
+export function labelOrNoData<T extends string>(value: T | null, labels: Record<T, string>): string {
+    return value ? labels[value] : "No data";
+}
+
+/** "12.3" + "V" -> "12.3 V". Like Figma: no space before °. Used by the helpers below. */
+function withUnit(text: string, unit: string | undefined): string {
+    if (!unit) return text;
+    return unit === "°" ? `${text}°` : `${text} ${unit}`;
+}
+
+/** "12.3 V", "64°", or "No data" */
+export function formatValue(item: TelemetryValue, decimals: number): string {
+    // === null, not !item.value: 0 is a real value (like 0.0 A at night)
+    if (item.value === null) return "No data";
+    return withUnit(item.value.toFixed(decimals), item.unit);
+}
+
+/** "12.3 / 15.9 V" */
+export function formatMinMax(minMax: MinMax, unit: string | undefined, decimals: number): string {
+    return withUnit(`${minMax.lowest.toFixed(decimals)} / ${minMax.highest.toFixed(decimals)}`, unit);
+}
+
+/** "12.0 – 16.0 V", or undefined when the value has no safe range */
+export function formatSafeRange(item: TelemetryValue, decimals: number): string | undefined {
+    const safe = item.range?.safe;
+    if (!safe) return undefined;
+    return withUnit(`${safe.min.toFixed(decimals)} – ${safe.max.toFixed(decimals)}`, item.unit);
+}
+
+/** Several values as one: "8.0 – 31.5 °C" (from summarizeValues), or "No data" */
+export function formatSummary(summary: SummaryValue): string {
+    if (summary.value === null) return "No data";
+    return withUnit(summary.displayValue, summary.unit);
+}
+
+/** Several axes in one line, without the unit: "21.4 / -8.7 / 35.2", or "No data" when one is missing */
+export function formatAxes(axes: TelemetryValue[], decimals: number): string {
+    if (axes.some((axis) => axis.value === null)) return "No data";
+    return axes.map((axis) => axis.value?.toFixed(decimals)).join(" / ");
+}
+
+/** "Nominal", or the satellite's own text for a mode we have no label for, or "No data" */
+export function formatMode(mode: SatelliteMode | null): string {
+    if (!mode) return "No data";
+    return modeLabels[mode] ?? mode;
+}
+
+// Figma only shows the normal text. The caution and critical texts are our own words.
+const cameraToSunWarnings: Partial<Record<Status, string>> = {
+    caution: "close to the Sun",
+    serious: "close to the Sun",
+    critical: "too close to the Sun",
+};
+
+/** "64° · not pointing at the Sun", or "No data" */
+export function formatCameraToSun(item: TelemetryValue): string {
+    if (item.value === null) return "No data";
+    return `${formatValue(item, 0)} · ${cameraToSunWarnings[item.status] ?? "not pointing at the Sun"}`;
+}
+
+/** "In sunlight · shadow in 23 min", or "No data" */
+export function formatSunlight(value: SunlightState | null, nextChange: IsoTime, now: Date): string {
+    if (!value) return "No data";
+    // What comes next: shadow after sunlight, sunlight after shadow
+    const upcoming = value === "sunlight" ? "shadow" : "sunlight";
+    return `${sunlightLabels[value]} · ${upcoming} in ${formatTimeUntil(nextChange, now)}`;
 }
 
 // ---------- States as words ----------
@@ -129,6 +206,11 @@ export const modeLabels: Partial<Record<SatelliteMode, string>> = {
     nominal: "Nominal",
     safe: "Safe mode",
     imaging: "Imaging",
+};
+
+export const chargeLabels: Record<ChargeState, string> = {
+    charging: "Charging",
+    draining: "Draining",
 };
 
 export const passResultLabels: Record<PassResult, string> = {

@@ -12,13 +12,15 @@ import type {
     OverviewTelemetry,
     PassSchedule,
     PayloadTelemetry,
+    PowerHistory,
     PowerTelemetry,
     StoragePoint,
+    ThermalHistory,
     ThermalTelemetry,
 } from "../types/tabs";
 import { overviewMock } from "../data/overview";
-import { powerMock } from "../data/power";
-import { thermalMock } from "../data/thermal";
+import { powerHistoryMock, powerMock } from "../data/power";
+import { thermalHistoryMock, thermalMock } from "../data/thermal";
 import { attitudeMock } from "../data/attitude";
 import { communicationsMock } from "../data/communications";
 import { payloadMock, storageHistoryMock } from "../data/payload";
@@ -90,6 +92,16 @@ export async function getOrbit(): Promise<OrbitTelemetry> {
 /** Newest pass first */
 export async function getPasses(): Promise<Pass[]> {
     return passesMock;
+}
+
+/** Battery 1 and 2 voltage over the last 3 orbits, oldest first */
+export async function getPowerHistory(): Promise<PowerHistory> {
+    return powerHistoryMock;
+}
+
+/** Each temperature over the last 3 orbits, oldest first */
+export async function getThermalHistory(): Promise<ThermalHistory> {
+    return thermalHistoryMock;
 }
 
 /** Storage used over the last 3 orbits, oldest first */

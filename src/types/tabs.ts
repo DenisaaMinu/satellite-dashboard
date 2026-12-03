@@ -4,6 +4,7 @@
 // Values and units come from Appendix 5 (Satellite Dashboard Values).
 
 import type {
+    ChargeState,
     ContactState,
     IsoTime,
     OnOff,
@@ -15,8 +16,6 @@ import type {
     TelemetryValue,
 } from "./telemetry";
 
-// ---------- Denisa ----------
-
 /**
  * Only the Overview's own values. The cards and the other tiles reuse
  * the other tabs' data (camera to Sun from payload, sunlight from orbit).
@@ -25,14 +24,58 @@ export interface OverviewTelemetry {
     satelliteMode: TelemetryValue<SatelliteMode>;
     deorbitSail: TelemetryValue<SailState>;
 }
-export type PowerTelemetry = Record<string, TelemetryValue<number | string>>;
+export interface PowerTelemetry {
+    /** V */
+    battery1Voltage: TelemetryValue;
+    /** V */
+    battery2Voltage: TelemetryValue;
+    /** %, how full the batteries are */
+    stateOfCharge: TelemetryValue;
+    /** Charging or draining */
+    chargingState: TelemetryValue<ChargeState>;
+    /** A */
+    solarArrayCurrent: TelemetryValue;
+    batteryHeater: TelemetryValue<OnOff>;
+    /** W, everything the satellite uses together */
+    totalPowerUse: TelemetryValue;
+    /** V, 8 cells */
+    cellVoltages: TelemetryValue[];
+    /** Lowest and highest during the last orbit, one per row of the table */
+    battery1VoltageLastOrbit: MinMax;
+    battery2VoltageLastOrbit: MinMax;
+    stateOfChargeLastOrbit: MinMax;
+    solarArrayCurrentLastOrbit: MinMax;
+    totalPowerUseLastOrbit: MinMax;
+    cellVoltagesLastOrbit: MinMax;
+}
 
+/** All in °C. Payload temperature lives in PayloadTelemetry (Petros), the Thermal tab shows it too. */
 export interface ThermalTelemetry {
     battery1Temperature: TelemetryValue;
     battery2Temperature: TelemetryValue;
     flightComputerTemperature: TelemetryValue;
     /** 6 panels, one per side of the satellite (+X, −X, +Y, −Y, +Z, −Z) */
     solarPanelTemperatures: TelemetryValue[];
+    reactionWheelTemperature: TelemetryValue;
+    /** Lowest and highest during the last orbit, one per row of the table */
+    battery1TemperatureLastOrbit: MinMax;
+    battery2TemperatureLastOrbit: MinMax;
+    flightComputerTemperatureLastOrbit: MinMax;
+    payloadTemperatureLastOrbit: MinMax;
+    /** Over all 6 panels */
+    solarPanelTemperaturesLastOrbit: MinMax;
+    reactionWheelTemperatureLastOrbit: MinMax;
+}
+
+/** Each temperature over the last 3 orbits, oldest first. For the chart on the Thermal tab. */
+export interface ThermalHistory {
+    battery1Temperature: TimePoint[];
+    battery2Temperature: TimePoint[];
+    flightComputerTemperature: TimePoint[];
+    payloadTemperature: TimePoint[];
+    /** The hottest of the 6 panels at each moment */
+    solarPanelTemperatures: TimePoint[];
+    reactionWheelTemperature: TimePoint[];
 }
 
 export interface AttitudeTelemetry {
@@ -47,8 +90,6 @@ export interface AttitudeTelemetry {
     magnetometerY: TelemetryValue;
     magnetometerZ: TelemetryValue;
 }
-
-// ---------- Petros ----------
 
 export interface CommunicationsTelemetry {
     groundStationContact: TelemetryValue<ContactState>;
@@ -74,7 +115,7 @@ export interface PayloadTelemetry {
     storageUsed: TelemetryValue;
     /** A. Safe range still to confirm with the camera team. */
     payloadCurrent: TelemetryValue;
-    /** °C. Also shown on Denisa's Thermal tab. Safe range still to confirm with the camera team. */
+    /** °C */
     payloadTemperature: TelemetryValue;
     /** Camera (VIMMI) on or off */
     camera: TelemetryValue<OnOff>;
@@ -95,6 +136,23 @@ export interface StoragePoint {
     time: IsoTime;
     /** % of on-board storage */
     percent: number;
+}
+
+/** One point of a line chart: a number at a moment */
+export interface TimePoint {
+    time: IsoTime;
+    value: number;
+}
+
+/** Each Power value over the last 3 orbits, oldest first. For the chart on the Power tab. */
+export interface PowerHistory {
+    battery1Voltage: TimePoint[];
+    battery2Voltage: TimePoint[];
+    stateOfCharge: TimePoint[];
+    solarArrayCurrent: TimePoint[];
+    totalPowerUse: TimePoint[];
+    /** The lowest of the 8 cells at each moment: a low cell is the risk */
+    cellVoltages: TimePoint[];
 }
 
 /** One point of the ground track (where the satellite was above the Earth) */

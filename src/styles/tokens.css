@@ -32,6 +32,7 @@
   --chart-bar: #8b8c99;                 /* earlier passes (picked from the Figma screenshot, check in Figma) */
   --chart-bar-latest: var(--color-text);
   --chart-line: var(--color-text);
+  --chart-line-secondary: var(--color-text-muted);   /* second line, e.g. battery 2 */
 
   /* Chart sizes */
   --chart-height: 250px;          /* plot area, without the axis labels */
@@ -39,6 +40,8 @@
   --chart-side-width: 104px;      /* line labels on the right, e.g. "Safe minimum" */
   --chart-bar-width: 40px;
   --chart-dot-size: 8px;
+  --chart-line-dash: 6px 4px;     /* dashed second line: 6px line, 4px gap */
+  --chart-line-dot: 2px 4px;      /* dotted third line: 2px dot, 4px gap */
   --map-height: 320px;            /* ground track map on the Orbit tab */
   --map-side-width: 224px;        /* "Last known position" next to the map */
 
