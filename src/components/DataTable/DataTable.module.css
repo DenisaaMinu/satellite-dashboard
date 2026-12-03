@@ -28,3 +28,30 @@
 .strong {
   font-weight: 600;
 }
+
+/* ---------- clickable rows (only when onRowClick is given) ---------- */
+
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:hover,
+.selected {
+  background: var(--color-panel-raised);
+}
+
+/* the button in the first cell looks like normal text; it is there for the keyboard */
+.rowButton {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rowButton:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}

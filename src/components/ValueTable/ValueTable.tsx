@@ -21,6 +21,12 @@ interface ValueTableProps {
     /** e.g. "Lowest / highest last 8 passes" */
     lowestHighestHeader: string;
     caption: string;
+    /** Optional: makes the rows clickable, e.g. to show that value in the chart */
+    onRowClick?: (row: ValueTableRow) => void;
+    /** Optional: which rows are highlighted */
+    isRowSelected?: (row: ValueTableRow) => boolean;
+    /** Optional: what the chart shows now. Shown above the table with "Click a row…" when the rows are clickable. */
+    showing?: string;
 }
 
 /** The "Now" value, in the status colour when it is a problem (caution, serious, critical) */
@@ -30,7 +36,7 @@ function NowCell({ row }: { row: ValueTableRow }) {
 }
 
 // The value table under the chart on the detail tabs.
-export function ValueTable({ rows, lowestHighestHeader, caption }: ValueTableProps) {
+export function ValueTable({ rows, lowestHighestHeader, caption, onRowClick, isRowSelected, showing }: ValueTableProps) {
     const columns: Column<ValueTableRow>[] = [
         { header: "Value", cell: (row) => row.label },
         { header: "Now", cell: (row) => <NowCell row={row} />, strong: true },
@@ -39,5 +45,19 @@ export function ValueTable({ rows, lowestHighestHeader, caption }: ValueTablePro
         { header: "Status", cell: (row) => row.status },
     ];
 
-    return <DataTable columns={columns} rows={rows} rowKey={(row) => row.label} caption={caption} />;
+    return (
+        <>
+            {onRowClick && showing && (
+                <p className={styles.note}>Click a row to show that value in the chart · now showing: {showing}</p>
+            )}
+            <DataTable
+                columns={columns}
+                rows={rows}
+                rowKey={(row) => row.label}
+                caption={caption}
+                onRowClick={onRowClick}
+                isRowSelected={isRowSelected}
+            />
+        </>
+    );
 }
