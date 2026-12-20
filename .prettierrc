@@ -1,0 +1,16 @@
+{
+  "singleQuote": false,
+  "trailingComma": "all",
+  "tabWidth": 4,
+  "semi": true,
+  "printWidth": 120,
+  "endOfLine": "lf",
+  "overrides": [
+    {
+      "files": ["*.json", "*.yml", "*.yaml", "*.css", "*.md"],
+      "options": {
+        "tabWidth": 2
+      }
+    }
+  ]
+}
