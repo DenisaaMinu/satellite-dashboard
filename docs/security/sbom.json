@@ -3,9 +3,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
   "version": 1,
-  "serialNumber": "urn:uuid:8672e359-db73-4855-97ee-14dc04e49cfe",
+  "serialNumber": "urn:uuid:8413309f-198a-4501-85b7-0d542852102b",
   "metadata": {
-    "timestamp": "2026-12-20T18:35:17.560Z",
+    "timestamp": "2026-12-20T18:45:58.414Z",
     "tools": {
       "components": [
         {
@@ -1311,8 +1311,8 @@
     {
       "type": "library",
       "name": "dompurify",
-      "version": "3.4.18",
-      "bom-ref": "satellite-dashboard@0.0.0|dompurify@3.4.18",
+      "version": "3.5.2",
+      "bom-ref": "satellite-dashboard@0.0.0|dompurify@3.5.2",
       "author": "Dr.-Ing. Mario Heiderich, Cure53",
       "description": "DOMPurify is a DOM-only, super-fast, uber-tolerant XSS sanitizer for HTML, MathML and SVG. It runs as JavaScript and works in all modern browsers, as well as in Node.js (via jsdom). DOMPurify is written by security people who have vast background in web attacks and XSS. Fear not.",
       "licenses": [
@@ -1321,7 +1321,7 @@
           "acknowledgement": "declared"
         }
       ],
-      "purl": "pkg:npm/dompurify@3.4.18",
+      "purl": "pkg:npm/dompurify@3.5.2",
       "externalReferences": [
         {
           "url": "git://github.com/cure53/DOMPurify.git",
@@ -1339,12 +1339,12 @@
           "comment": "as detected from PackageJson property \"bugs.url\""
         },
         {
-          "url": "https://registry.npmjs.org/dompurify/-/dompurify-3.4.18.tgz",
+          "url": "https://registry.npmjs.org/dompurify/-/dompurify-3.5.2.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "a1f7b7c08fee366ebc1c89c005814962a431470d4468a02335dac554aaa3518f9466eaef35dd8bfc7b907b4f7bb3fe118af5a26723fab53edaa13f1ab637e1c2"
+              "content": "46fac9b82ebabeb8688fea97eca24233c6f8f37d566246afd0d6a4459867013dbcdc22016137e5f3bc0092a3baafd38f2890e868d70c7b13504480d6f786b33a"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -2240,7 +2240,7 @@
         "satellite-dashboard@0.0.0|@zip.js/zip.js@2.25.0",
         "satellite-dashboard@0.0.0|autolinker@4.1.5",
         "satellite-dashboard@0.0.0|bitmap-sdf@1.0.4",
-        "satellite-dashboard@0.0.0|dompurify@3.4.18",
+        "satellite-dashboard@0.0.0|dompurify@3.5.2",
         "satellite-dashboard@0.0.0|draco3d@1.5.7",
         "satellite-dashboard@0.0.0|grapheme-splitter@1.0.4",
         "satellite-dashboard@0.0.0|jsep@1.6.0",
@@ -2310,7 +2310,7 @@
       "ref": "satellite-dashboard@0.0.0|bitmap-sdf@1.0.4"
     },
     {
-      "ref": "satellite-dashboard@0.0.0|dompurify@3.4.18",
+      "ref": "satellite-dashboard@0.0.0|dompurify@3.5.2",
       "dependsOn": ["satellite-dashboard@0.0.0|@types/trusted-types@2.0.7"]
     },
     {
