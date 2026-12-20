@@ -7,7 +7,6 @@ import { StatusBadge } from "../../components/StatusBadge/StatusBadge";
 import { TabPage } from "../../components/TabPage/TabPage";
 import { ValueCard } from "../../components/ValueCard/ValueCard";
 import { ValueTable, type ValueTableRow } from "../../components/ValueTable/ValueTable";
-<<<<<<< HEAD
 import {
     formatAge,
     formatCameraToSun,
@@ -17,9 +16,6 @@ import {
     onOffLabels,
     oscsLabels,
 } from "../../utils/format";
-=======
-import { formatAge, formatShortAge, formatUtcTime, isStale, onOffLabels, oscsLabels } from "../../utils/format";
->>>>>>> febc235 (fix(ux): add 3D globe controls, URL-synced view, and resilient async states)
 import { StorageChart } from "./StorageChart";
 
 import styles from "./PayloadPage.module.css";
