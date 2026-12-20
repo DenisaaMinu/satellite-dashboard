@@ -89,18 +89,18 @@ export function getPasses(): Promise<Pass[]> {
 }
 
 /** Battery 1 and 2 voltage over the last 3 orbits, oldest first */
-export async function getPowerHistory(): Promise<PowerHistory> {
-    return powerHistoryMock;
+export function getPowerHistory(): Promise<PowerHistory> {
+    return Promise.resolve(powerHistoryMock);
 }
 
 /** Each Attitude control value over the last 3 orbits, oldest first */
-export async function getAttitudeHistory(): Promise<AttitudeHistory> {
-    return attitudeHistoryMock;
+export function getAttitudeHistory(): Promise<AttitudeHistory> {
+    return Promise.resolve(attitudeHistoryMock);
 }
 
 /** Each temperature over the last 3 orbits, oldest first */
-export async function getThermalHistory(): Promise<ThermalHistory> {
-    return thermalHistoryMock;
+export function getThermalHistory(): Promise<ThermalHistory> {
+    return Promise.resolve(thermalHistoryMock);
 }
 
 /** Storage used over the last 3 orbits, oldest first */
