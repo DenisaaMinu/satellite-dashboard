@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useSearchParams } from "react-router";
 import { getOrbit, getPassSchedule } from "../../api/telemetry";
-import { useApi } from "../../api/useApi";
+import { useApiQuery } from "../../api/useApi";
 import { useNow } from "../../api/useNow";
+import { PageError, PageLoading } from "../../components/AsyncState/PageState";
 import { ChartLegend } from "../../components/ChartLegend/ChartLegend";
 import { StatusBadge } from "../../components/StatusBadge/StatusBadge";
 import { TabPage } from "../../components/TabPage/TabPage";
@@ -16,6 +17,7 @@ import {
     formatUtcTime,
     sunlightLabels,
 } from "../../utils/format";
+import { sanitizeMapView } from "../../validation/telemetryValidation";
 import { Globe3D } from "./Globe3D";
 import { GroundTrackMap } from "./GroundTrackMap";
 import { ViewSwitch, type MapView } from "./ViewSwitch";
@@ -23,11 +25,49 @@ import { ViewSwitch, type MapView } from "./ViewSwitch";
 import styles from "./OrbitPage.module.css";
 
 export function OrbitPage() {
-    const orbit = useApi(getOrbit);
-    const schedule = useApi(getPassSchedule);
+    const orbitQuery = useApiQuery(getOrbit);
+    const scheduleQuery = useApiQuery(getPassSchedule);
     const now = useNow(); // live, re-renders every second
-    const [view, setView] = useState<MapView>("3d"); // 3D globe by default
-    if (!orbit || !schedule) return null; // still loading
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    // Persist map view in URL search params (WCAG 2.2 SC 3.3.7) with strict validation (MASVS-CODE-4)
+    const view: MapView = sanitizeMapView(searchParams.get("view"));
+
+    function handleViewChange(nextView: MapView) {
+        setSearchParams(
+            (prev) => {
+                const updated = new URLSearchParams(prev);
+                updated.set("view", nextView);
+                return updated;
+            },
+            { replace: true },
+        );
+    }
+
+    const error = orbitQuery.error ?? scheduleQuery.error;
+    if (error) {
+        return (
+            <TabPage title="Orbit">
+                <PageError
+                    message={error}
+                    onRetry={() => {
+                        orbitQuery.retry();
+                        scheduleQuery.retry();
+                    }}
+                />
+            </TabPage>
+        );
+    }
+
+    const orbit = orbitQuery.data;
+    const schedule = scheduleQuery.data;
+    if (!orbit || !schedule) {
+        return (
+            <TabPage title="Orbit">
+                <PageLoading label="Loading orbital telemetry..." />
+            </TabPage>
+        );
+    }
 
     const { altitude, latitude, longitude, orbitalVelocity, sunlight, orbitPeriod } = orbit;
     const receivedAt = altitude.receivedAt;
@@ -78,8 +118,16 @@ export function OrbitPage() {
             title="Orbit"
             note={`Values from the last contact: ${lastContact}`}
             tiles={[
-                { label: "Sunlight", value: `${sunlightText} · ${sunlightChange.toLowerCase()}`, status: sunlight.status },
-                { label: orbitPeriod.label, value: `About ${orbitPeriod.value} ${orbitPeriod.unit}`, status: orbitPeriod.status },
+                {
+                    label: "Sunlight",
+                    value: `${sunlightText} · ${sunlightChange.toLowerCase()}`,
+                    status: sunlight.status,
+                },
+                {
+                    label: orbitPeriod.label,
+                    value: `About ${orbitPeriod.value} ${orbitPeriod.unit}`,
+                    status: orbitPeriod.status,
+                },
                 {
                     label: "Ground station",
                     value: `${schedule.groundStation} · next pass ${formatUtcTime(schedule.nextPassStart)} UTC`,
@@ -91,7 +139,7 @@ export function OrbitPage() {
             <ValueCard
                 title="Ground track"
                 subtitle={`Last orbit (about ${orbitPeriod.value} min)`}
-                action={<ViewSwitch value={view} onChange={setView} />}
+                action={<ViewSwitch value={view} onChange={handleViewChange} />}
             >
                 <div className={styles.mapLayout}>
                     <div>
@@ -103,7 +151,10 @@ export function OrbitPage() {
                         <ChartLegend
                             items={[
                                 // 3D shows the orbit at its real height, 2D the track on the ground
-                                { swatch: "line", label: view === "3d" ? "Orbit, last orbit" : "Ground track, last orbit" },
+                                {
+                                    swatch: "line",
+                                    label: view === "3d" ? "Orbit, last orbit" : "Ground track, last orbit",
+                                },
                                 { swatch: "dot", label: "Satellite at last contact" },
                             ]}
                         />
@@ -123,7 +174,11 @@ export function OrbitPage() {
                             unit={longitude.value !== null && longitude.value < 0 ? "° W" : "° E"}
                         />
                         <ValueRow label={altitude.label} value={altitude.value ?? "–"} unit={altitude.unit} />
-                        <ValueRow label={orbitalVelocity.label} value={orbitalVelocity.value ?? "–"} unit={orbitalVelocity.unit} />
+                        <ValueRow
+                            label={orbitalVelocity.label}
+                            value={orbitalVelocity.value ?? "–"}
+                            unit={orbitalVelocity.unit}
+                        />
                     </aside>
                 </div>
             </ValueCard>

@@ -1,32 +1,60 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { getDataVersion, onDataChange } from "./telemetry";
 
+export interface ApiQueryState<T> {
+    data: T | undefined;
+    isLoading: boolean;
+    error: string | null;
+    retry: () => void;
+}
+
 /**
- * Loads data from one of the api functions, for use in a page:
- *
- *   const data = useApi(getCommunications);
- *   if (!data) return null; // still loading
- *
- * Pass the function itself (getCommunications), not a new arrow function,
- * or it loads again on every render.
- *
- * When new data arrives (demo simulator now, backend later), it loads again by itself.
+ * Loads telemetry with deterministic loading, error, and retry state.
  */
-export function useApi<T>(load: () => Promise<T>): T | undefined {
+export function useApiQuery<T>(load: () => Promise<T>): ApiQueryState<T> {
     const [data, setData] = useState<T>();
-    // Goes up when new data arrives; using it below makes the effect run again
+    const [error, setError] = useState<string | null>(null);
+    const [attempt, setAttempt] = useState(0);
     const dataVersion = useSyncExternalStore(onDataChange, getDataVersion);
 
+    const retry = useCallback(() => {
+        setError(null);
+        setAttempt((count) => count + 1);
+    }, []);
+
     useEffect(() => {
-        // If the page closes before the data arrives, don't update it anymore
         let stillOpen = true;
-        load().then((result) => {
-            if (stillOpen) setData(result);
-        });
+        load()
+            .then((result) => {
+                if (stillOpen) {
+                    setData(result);
+                    setError(null);
+                }
+            })
+            .catch((err: unknown) => {
+                if (stillOpen) {
+                    const message = err instanceof Error ? err.message : "Unexpected error loading telemetry data.";
+                    setError(message);
+                }
+            });
         return () => {
             stillOpen = false;
         };
-    }, [load, dataVersion]);
+    }, [load, dataVersion, attempt]);
 
+    return {
+        data,
+        isLoading: data === undefined && error === null,
+        error,
+        retry,
+    };
+}
+
+/**
+ * Backward-compatible shorthand used by existing pages.
+ * Pass the function itself (getCommunications), not a new arrow function.
+ */
+export function useApi<T>(load: () => Promise<T>): T | undefined {
+    const { data } = useApiQuery(load);
     return data;
 }

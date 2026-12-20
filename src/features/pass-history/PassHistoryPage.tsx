@@ -1,6 +1,7 @@
 import { getPasses, getPassSchedule } from "../../api/telemetry";
-import { useApi } from "../../api/useApi";
+import { useApiQuery } from "../../api/useApi";
 import { useNow } from "../../api/useNow";
+import { PageError, PageLoading } from "../../components/AsyncState/PageState";
 import { BarChart, type Bar } from "../../components/BarChart/BarChart";
 import { ChartLegend } from "../../components/ChartLegend/ChartLegend";
 import { DataTable, type Column } from "../../components/DataTable/DataTable";
@@ -38,10 +39,34 @@ function timeRange(pass: Pass) {
 }
 
 export function PassHistoryPage() {
-    const passes = useApi(getPasses);
-    const schedule = useApi(getPassSchedule);
+    const passesQuery = useApiQuery(getPasses);
+    const scheduleQuery = useApiQuery(getPassSchedule);
     const now = useNow(); // live, re-renders every second
-    if (!passes || !schedule) return null; // still loading
+
+    const error = passesQuery.error ?? scheduleQuery.error;
+    if (error) {
+        return (
+            <TabPage title="Pass history">
+                <PageError
+                    message={error}
+                    onRetry={() => {
+                        passesQuery.retry();
+                        scheduleQuery.retry();
+                    }}
+                />
+            </TabPage>
+        );
+    }
+
+    const passes = passesQuery.data;
+    const schedule = scheduleQuery.data;
+    if (!passes || !schedule) {
+        return (
+            <TabPage title="Pass history">
+                <PageLoading label="Loading ground station pass history..." />
+            </TabPage>
+        );
+    }
 
     const lastPass = passes[0]; // newest first
     // Expected frames is the same for every pass in the mock; take the newest one
@@ -56,7 +81,8 @@ export function PassHistoryPage() {
     const bars: Bar[] = [...passes].reverse().map((pass) => ({
         id: pass.id,
         label: formatUtcTime(pass.start),
-        sublabel: pass.result === "complete" ? `${pass.framesReceived} frames` : `${pass.framesReceived} · ${pass.result}`,
+        sublabel:
+            pass.result === "complete" ? `${pass.framesReceived} frames` : `${pass.framesReceived} · ${pass.result}`,
         value: pass.framesReceived,
         kind: pass.result !== "complete" ? "partial" : pass.id === lastPass.id ? "latest" : "earlier",
     }));
@@ -86,7 +112,7 @@ export function PassHistoryPage() {
                 },
                 {
                     label: "Today",
-                    value: `${today.length} ${today.length === 1 ? "pass" : "passes"} ·${completeToday} complete, ${partialToday} partial`,
+                    value: `${today.length} ${today.length === 1 ? "pass" : "passes"} · ${completeToday} complete, ${partialToday} partial`,
                     status: partialToday > 0 ? "off" : "normal",
                 },
                 {
@@ -97,7 +123,10 @@ export function PassHistoryPage() {
             ]}
             footnote="The satellite stores data on board and sends it down during each pass, roughly every 90 minutes. Between passes no new data arrives."
         >
-            <ValueCard title="Data received per pass" subtitle={`Last ${passes.length} passes · frames received at the ground station`}>
+            <ValueCard
+                title="Data received per pass"
+                subtitle={`Last ${passes.length} passes · frames received at the ground station`}
+            >
                 <BarChart
                     bars={bars}
                     yMax={500}

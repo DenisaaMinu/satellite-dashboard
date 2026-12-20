@@ -1,0 +1,45 @@
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--color-panel);
+  border: var(--border);
+  color: var(--color-text);
+}
+
+.error {
+  border-left: var(--tab-indicator-width) solid var(--status-critical);
+}
+
+.title {
+  margin: 0;
+  font: var(--text-body-strong);
+}
+
+.message {
+  margin: 0;
+  font: var(--text-small);
+  color: var(--color-text-muted);
+}
+
+.retryButton {
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-panel-raised);
+  color: var(--color-text);
+  border: var(--border);
+  font: var(--text-label-strong);
+  cursor: pointer;
+}
+
+.retryButton:hover {
+  border-color: var(--color-text);
+}
+
+.retryButton:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}

@@ -16,27 +16,37 @@ export function AlertsProvider({ children }: { children: ReactNode }) {
 
     useEffect(() => {
         let stillOpen = true;
-        getAlerts().then((result) => {
-            if (stillOpen) setAlerts(result);
-        });
+        getAlerts()
+            .then((result) => {
+                if (stillOpen) setAlerts(result);
+            })
+            .catch((err: unknown) => {
+                console.error("Failed to load satellite alerts:", err);
+                if (stillOpen) setAlerts([]);
+            });
         return () => {
             stillOpen = false;
         };
     }, [dataVersion]);
 
     // Tell the api (later: the backend), then load the list again so everyone sees the change.
-    // useCallback: the same function every render, so components using it don't re-render for nothing.
     const acknowledge = useCallback((id: string) => {
-        acknowledgeAlert(id).then(getAlerts).then(setAlerts);
+        void acknowledgeAlert(id)
+            .then(getAlerts)
+            .then(setAlerts)
+            .catch((err: unknown) => {
+                console.error("Failed to acknowledge alert:", err);
+            });
     }, []);
 
     const undoAcknowledge = useCallback((id: string) => {
-        undoAcknowledgeAlert(id).then(getAlerts).then(setAlerts);
+        void undoAcknowledgeAlert(id)
+            .then(getAlerts)
+            .then(setAlerts)
+            .catch((err: unknown) => {
+                console.error("Failed to undo alert acknowledgement:", err);
+            });
     }, []);
 
-    return (
-        <AlertsContext.Provider value={{ alerts, acknowledge, undoAcknowledge }}>
-            {children}
-        </AlertsContext.Provider>
-    );
+    return <AlertsContext.Provider value={{ alerts, acknowledge, undoAcknowledge }}>{children}</AlertsContext.Provider>;
 }
