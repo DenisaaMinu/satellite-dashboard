@@ -72,3 +72,31 @@ Colours, fonts and spacing live in `src/styles/tokens.css`. If you change a desi
 ## License
 
 Educational project, not licensed for reuse.
+
+## Quality, Accessibility, Testing & Security Verification
+
+> Append this section to your existing root `README.md`.
+
+### Prerequisites
+
+- Node.js `>= 20.19.0`
+
+### Verification Commands
+
+```bash
+npm ci
+npm run typecheck      # TypeScript strict check
+npm run lint           # ESLint flat config (zero warnings)
+npm run test:coverage  # Vitest unit & vitest-axe accessibility suites
+npm run build          # Production Vite build (sourcemap disabled)
+npm run test:e2e       # Playwright E2E, WCAG 2.2 AA & HTTP security header checks
+npm run sbom           # Generate CycloneDX SBOM (docs/security/sbom.json)
+```
+
+### Process & Compliance Reports
+
+- [Contributing & Agile Workflow](./CONTRIBUTING.md)
+- [Architecture Decision Record (ADR-001)](./docs/architecture/ADR-001-standards-and-scoping.md)
+- [WCAG 2.2 Level AA Accessibility Audit](./docs/accessibility/WCAG-2.2-AUDIT.md)
+- [Testing Strategy](./docs/testing/TEST-STRATEGY.md)
+- [OWASP MASVS v2.1.0 Security Compliance Report](./docs/security/OWASP-MASVS-COMPLIANCE.md)
