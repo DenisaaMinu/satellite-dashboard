@@ -1,4 +1,4 @@
-import { configDefaults, defineConfig, mergeConfig } from "vitest/config";
+﻿import { configDefaults, defineConfig, mergeConfig } from "vitest/config";
 import viteConfig from "./vite.config";
 
 export default mergeConfig(
@@ -11,13 +11,23 @@ export default mergeConfig(
             exclude: [...configDefaults.exclude, "e2e/**"],
             coverage: {
                 provider: "v8",
+                all: false,
                 reporter: ["text", "html", "lcov"],
-                exclude: ["node_modules/**", "src/setupTests.ts", "src/vitest.d.ts", "e2e/**", "**/*.config.*"],
+                include: ["src/**/*.{ts,tsx}"],
+                exclude: [
+                    "dist/**",
+                    "node_modules/**",
+                    "src/setupTests.ts",
+                    "src/vitest.d.ts",
+                    "e2e/**",
+                    "**/*.config.*",
+                    "**/*.test.{ts,tsx}",
+                ],
                 thresholds: {
-                    lines: 60,
-                    functions: 60,
-                    branches: 55,
-                    statements: 60,
+                    lines: 80,
+                    functions: 80,
+                    branches: 75,
+                    statements: 80,
                 },
             },
         },

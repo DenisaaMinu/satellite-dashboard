@@ -9,7 +9,7 @@ const cesium = typeof cesiumModule === "function" ? cesiumModule : cesiumModule.
 
 const BASE_CSP_DIRECTIVES = [
     "default-src 'self'",
-    "script-src 'self' 'wasm-unsafe-eval'",
+    "script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'",
     "worker-src 'self' blob:",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
