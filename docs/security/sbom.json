@@ -1,0 +1,2367 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "serialNumber": "urn:uuid:8672e359-db73-4855-97ee-14dc04e49cfe",
+  "metadata": {
+    "timestamp": "2026-12-20T18:35:17.560Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "npm",
+          "version": "11.19.0"
+        },
+        {
+          "type": "application",
+          "name": "cyclonedx-npm",
+          "group": "@cyclonedx",
+          "version": "7.0.1",
+          "author": "Jan Kowalleck",
+          "description": "Create CycloneDX Software Bill of Materials (SBOM) from NPM projects.",
+          "licenses": [
+            {
+              "license": {
+                "id": "Apache-2.0"
+              }
+            }
+          ],
+          "externalReferences": [
+            {
+              "url": "git+https://github.com/CycloneDX/cyclonedx-node-npm.git",
+              "type": "vcs",
+              "comment": "as detected from PackageJson property \"repository.url\""
+            },
+            {
+              "url": "https://github.com/CycloneDX/cyclonedx-node-npm#readme",
+              "type": "website",
+              "comment": "as detected from PackageJson property \"homepage\""
+            },
+            {
+              "url": "https://github.com/CycloneDX/cyclonedx-node-npm/issues",
+              "type": "issue-tracker",
+              "comment": "as detected from PackageJson property \"bugs.url\""
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:npm:package:constraint:engine:node",
+              "value": ">=20.18.0"
+            },
+            {
+              "name": "cdx:npm:package:constraint:engine:npm",
+              "value": ">=9"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "name": "cyclonedx-library",
+          "group": "@cyclonedx",
+          "version": "10.5.1",
+          "author": "Jan Kowalleck",
+          "description": "Core functionality of CycloneDX for JavaScript (Node.js or WebBrowser).",
+          "licenses": [
+            {
+              "license": {
+                "id": "Apache-2.0"
+              }
+            }
+          ],
+          "externalReferences": [
+            {
+              "url": "git+https://github.com/CycloneDX/cyclonedx-javascript-library.git",
+              "type": "vcs",
+              "comment": "as detected from PackageJson property \"repository.url\""
+            },
+            {
+              "url": "https://github.com/CycloneDX/cyclonedx-javascript-library#readme",
+              "type": "website",
+              "comment": "as detected from PackageJson property \"homepage\""
+            },
+            {
+              "url": "https://github.com/CycloneDX/cyclonedx-javascript-library/issues",
+              "type": "issue-tracker",
+              "comment": "as detected from PackageJson property \"bugs.url\""
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:npm:package:constraint:engine:node",
+              "value": ">=20.18.0"
+            }
+          ]
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "satellite-dashboard",
+      "version": "0.0.0",
+      "bom-ref": "satellite-dashboard@0.0.0",
+      "purl": "pkg:npm/satellite-dashboard@0.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=20.19.0"
+        },
+        {
+          "name": "cdx:npm:package:private",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": ""
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "cesium",
+      "version": "1.147.0",
+      "bom-ref": "satellite-dashboard@0.0.0|cesium@1.147.0",
+      "author": "Cesium GS, Inc.",
+      "description": "CesiumJS is a JavaScript library for creating 3D globes and 2D maps in a web browser without a plugin.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/cesium@1.147.0",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/CesiumGS/cesium.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "http://cesium.com/cesiumjs/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/CesiumGS/cesium/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/cesium/-/cesium-1.147.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "818e53174ad2c8832d9d22051d4ba21e7ac2ba174a6875332d615c8f1cadb1d85e29f2ad61839689c216332a468f061f9e626b80f80d17b1cd8cef522bf24893"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=22.17.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/cesium"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react-dom",
+      "version": "19.3.1",
+      "bom-ref": "satellite-dashboard@0.0.0|react-dom@19.3.1",
+      "description": "React package for working with the DOM.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/react-dom@19.3.1",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/react/react.git#packages/react-dom",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://react.dev/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/react/react/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "6346c0473e77961102d4d302012b34fe3f9f681ff3aaddd1f21a6f8357bcfbad59549e142f451d0b87016d77d931c22e86b7e07882d32def9978109abd03ed29"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/react-dom"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react-router",
+      "version": "7.18.6",
+      "bom-ref": "satellite-dashboard@0.0.0|react-router@7.18.6",
+      "author": "Remix Software",
+      "description": "Declarative routing for React",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/react-router@7.18.6",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/remix-run/react-router.git#packages/react-router",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/remix-run/react-router#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/remix-run/react-router/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/react-router/-/react-router-7.18.6.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "48ff0aa8a7d12e5273ab33ec782fabeb2605b2a3c46afb50082e01295f35d2d0468a38c448bb7054f6a6fa03ce3bec18797ad837f4cdcb6080ca441570d83889"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=20.0.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/react-router"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react",
+      "version": "19.3.1",
+      "bom-ref": "satellite-dashboard@0.0.0|react@19.3.1",
+      "description": "React is a JavaScript library for building user interfaces.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/react@19.3.1",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/react/react.git#packages/react",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://react.dev/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/react/react/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "40d85676dee7ae05565901b9f10b86b004778efdc76dee266f8bf3ef0d9cb271dabdc89926075ad423cd6a5745e9e571bfdd2e7778d45e92a51cbebd80edfccb"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=0.10.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/react"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "resium",
+      "version": "1.28.0",
+      "bom-ref": "satellite-dashboard@0.0.0|resium@1.28.0",
+      "author": "rot1024",
+      "description": "React component library for Cesium",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/resium@1.28.0",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/reearth/resium.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/reearth/resium#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/reearth/resium/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/resium/-/resium-1.28.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "886790b0b9aafe6f2bf8714baeb74b8af8a5a6207715da0f6ebe05fb66b63a233f37b72b27c6e4ea1b416e7c4a1fce01feaa25fa8818079b6255283b3e32a9ac"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=20.19.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/resium"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "core",
+      "group": "@cesium",
+      "version": "0.1.1",
+      "bom-ref": "satellite-dashboard@0.0.0|@cesium/core@0.1.1",
+      "author": "Cesium GS, Inc.",
+      "description": "Math, geometry, time, and utility primitives for CesiumJS.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40cesium/core@0.1.1",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/CesiumGS/cesium.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://cesium.com/cesiumjs/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/CesiumGS/cesium/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/@cesium/core/-/core-0.1.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "dadc02e9b01859dac9e18552d943c2a60904ec46561e5f8656e8799fd213ea054bf56f4e60f6acdbd561fb0ad4548ffd1ecf137a236d8acf83bb653d6fe71ee8"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=22.17.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@cesium/core"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "engine",
+      "group": "@cesium",
+      "version": "26.5.0",
+      "bom-ref": "satellite-dashboard@0.0.0|@cesium/engine@26.5.0",
+      "author": "Cesium GS, Inc.",
+      "description": "CesiumJS is a JavaScript library for creating 3D globes and 2D maps in a web browser without a plugin.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40cesium/engine@26.5.0",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/CesiumGS/cesium.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://cesium.com/cesiumjs/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/CesiumGS/cesium/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/@cesium/engine/-/engine-26.5.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "be932e20e43b417355ad54c208f590f72d33c9f47e96128b50e5adf17442ac389bb6c0125695c644529011d38d7f60f61339c8010674f6c18e0bc2f086f39e21"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=22.17.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@cesium/engine"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "gltf",
+      "group": "@cesium",
+      "version": "0.1.1",
+      "bom-ref": "satellite-dashboard@0.0.0|@cesium/gltf@0.1.1",
+      "author": "Cesium GS, Inc.",
+      "description": "glTF parsing and transformation utilities for CesiumJS.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40cesium/gltf@0.1.1",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/CesiumGS/cesium.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://cesium.com/cesiumjs/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/CesiumGS/cesium/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/@cesium/gltf/-/gltf-0.1.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "b4008cf9d0579be8575388b23329c42b5d7299c7ba1aa51a07c4e317b8dbb6a05fc55621e390b6cc18cd9efdc4969c219708cb8f06dcdb9cca66b3bca0661e83"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=22.17.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@cesium/gltf"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "widgets",
+      "group": "@cesium",
+      "version": "16.3.1",
+      "bom-ref": "satellite-dashboard@0.0.0|@cesium/widgets@16.3.1",
+      "author": "Cesium GS, Inc.",
+      "description": "A widgets library for use with CesiumJS. CesiumJS is a JavaScript library for creating 3D globes and 2D maps in a web browser without a plugin.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40cesium/widgets@16.3.1",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/CesiumGS/cesium.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://cesium.com/cesiumjs/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/CesiumGS/cesium/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/@cesium/widgets/-/widgets-16.3.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "7b20063d860be2ffd678b6ac9a9851c3115c0a5fea79371186771b0653b33134932e382365279ad087040c2282da2a7f9873de19ef3ced7f38c62d5257c99c11"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=22.17.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@cesium/widgets"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "protobufjs",
+      "version": "8.8.1",
+      "bom-ref": "satellite-dashboard@0.0.0|protobufjs@8.8.1",
+      "author": "Daniel Wirtz",
+      "description": "Protocol Buffers for JavaScript & TypeScript.",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/protobufjs@8.8.1",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/protobufjs/protobuf.js.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/protobufjs/protobuf.js#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/protobufjs/protobuf.js/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/protobufjs/-/protobufjs-8.8.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "77d7bdd7bf5b8d7489769277f91f5f3fc8735ec9ca2f2c538c72c6d5d5338def1adbba4fc9709ee8fadc46d831dab8e8337219cc7776bc0b3ee89fc1b0ed64ed"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=12.0.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/protobufjs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "scheduler",
+      "version": "0.28.0",
+      "bom-ref": "satellite-dashboard@0.0.0|scheduler@0.28.0",
+      "description": "Cooperative scheduler for the browser environment.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/scheduler@0.28.0",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/react/react.git#packages/scheduler",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://react.dev/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/react/react/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/scheduler/-/scheduler-0.28.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "8eea2b7c2988908c3cb53fa9e415d29ba3c98d017fc9c11898acb3511088b7f45a64884bf8fba56d0f58bb6cf51dd3890dda834e5c40d7ec4a0661d726c73303"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/scheduler"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cookie",
+      "version": "1.1.1",
+      "bom-ref": "satellite-dashboard@0.0.0|cookie@1.1.1",
+      "author": "Roman Shtylman",
+      "description": "HTTP server cookie parsing and serialization",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/cookie@1.1.1",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/jshttp/cookie.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/jshttp/cookie#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/jshttp/cookie/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/cookie/-/cookie-1.1.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "7a2f00a2cee36b4c1e469173267100f541c9ffb5d09aa8256d1c277f60138dc07d5aaf3be15287f647e38e2acce94854dbf1397c561a77297284595d72a4a275"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=18"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/cookie"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "set-cookie-parser",
+      "version": "2.7.3",
+      "bom-ref": "satellite-dashboard@0.0.0|set-cookie-parser@2.7.3",
+      "author": "Nathan Friedly",
+      "description": "Parses set-cookie headers into objects",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/set-cookie-parser@2.7.3",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/nfriedly/set-cookie-parser.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/nfriedly/set-cookie-parser",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/nfriedly/set-cookie-parser/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/set-cookie-parser/-/set-cookie-parser-2.7.3.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "8ab647b53aaeacb9dae7b2901bfb3e7f33b0bff27a5d21f872cf0cfefb2b637b82690dd2ebe40982e007d1674de3b497964f36be8319e276963107fc7dd12822"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/set-cookie-parser"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "earcut",
+      "version": "3.0.2",
+      "bom-ref": "satellite-dashboard@0.0.0|earcut@3.0.2",
+      "author": "Vladimir Agafonkin",
+      "description": "The fastest and smallest JavaScript polygon triangulation library for your WebGL apps",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/earcut@3.0.2",
+      "externalReferences": [
+        {
+          "url": "git://github.com/mapbox/earcut.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/mapbox/earcut#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/mapbox/earcut/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/earcut/-/earcut-3.0.2.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "5fb86c8506cbc8c27fdd13e1c8e6cb011336b0dc7199100b2cac75f8d54516743d80ace60abc66f7eb8b20074172f73c14d2e972daa543657a004f763a5f540d"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/earcut"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mersenne-twister",
+      "version": "1.1.0",
+      "bom-ref": "satellite-dashboard@0.0.0|mersenne-twister@1.1.0",
+      "author": "Egor Gumenyuk",
+      "description": "Mersenne twister pseudorandom number generator",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/mersenne-twister@1.1.0",
+      "externalReferences": [
+        {
+          "url": "git://github.com/boo1ean/mersenne-twister.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/boo1ean/mersenne-twister",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/boo1ean/mersenne-twister/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/mersenne-twister/-/mersenne-twister-1.1.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "994616b0c28dae6e257f280f90bdce7c6cce3d34760c195390134733ffc5ea11a9f1c2d3858f3dedcac0964dff268d7b2c438e8d052b340c7a0ef80eefb40990"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/mersenne-twister"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "urijs",
+      "version": "1.19.11",
+      "bom-ref": "satellite-dashboard@0.0.0|urijs@1.19.11",
+      "author": "Rodney Rehm",
+      "description": "URI.js is a Javascript library for working with URLs.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/urijs@1.19.11",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/medialize/URI.js.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "http://medialize.github.io/URI.js/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/medialize/URI.js/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/urijs/-/urijs-1.19.11.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "1d78050e00e89a6c67e7f6c8bf4727419b0f8470c0f7434f1c3ebe73fbf6d54e7e4b1e61a0ff3e74ff48657054d6021fbdd45f846f1c7a5f5034f7a2a277dc09"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/urijs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "wasm-splats",
+      "group": "@cesium",
+      "version": "0.1.0-alpha.2",
+      "bom-ref": "satellite-dashboard@0.0.0|@cesium/wasm-splats@0.1.0-alpha.2",
+      "description": "Contains high-performance algorithms used in the rendering of Gaussian Splats in CesiumJS.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40cesium/wasm-splats@0.1.0-alpha.2",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/CesiumGS/cesium-wasm-utils.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://cesium.com/cesiumjs/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/CesiumGS/cesium-wasm-utils/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/@cesium/wasm-splats/-/wasm-splats-0.1.0-alpha.2.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "b7da4c9249efdf586121b2e931af323ef9aa7e9bece549148e0aa542ff5278ef157ab0973989f23fcff8f3a043685af3b4cd00ec531b463b17b4d78abea42084"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@cesium/wasm-splats"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "core",
+      "group": "@spz-loader",
+      "version": "0.3.1",
+      "bom-ref": "satellite-dashboard@0.0.0|@spz-loader/core@0.3.1",
+      "author": "drumath2237",
+      "description": ".spz Gaussian Splatting file loader",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40spz-loader/core@0.3.1",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/drumath2237/spz-loader.git#/packages/core",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/drumath2237/spz-loader",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/drumath2237/spz-loader/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/@spz-loader/core/-/core-0.3.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "f2a275588057689bbc1e39c9023627884d2461caf49027b91e9ee40f3622195bef77bcf2ace0706c5e629a85b99afc31d506dad21c4610ae51f6312868728914"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=16"
+        },
+        {
+          "name": "cdx:npm:package:constraint:engine:pnpm",
+          "value": ">=8"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@spz-loader/core"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tween.js",
+      "group": "@tweenjs",
+      "version": "25.0.0",
+      "bom-ref": "satellite-dashboard@0.0.0|@tweenjs/tween.js@25.0.0",
+      "author": "tween.js contributors",
+      "description": "Simple and fast tweening engine with optimised Robert Penner's equations.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40tweenjs/tween.js@25.0.0",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/tweenjs/tween.js.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/tweenjs/tween.js",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/tweenjs/tween.js/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/@tweenjs/tween.js/-/tween.js-25.0.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "5ca2c0eacc9e05468fcf1e23deac0cab3ceaf95e2ea3bd819e56ce8e6ba58cbad1a9db1ddea9f3bd9668c6f307676de776c452e1ab9f53a24e658a426d4e93d4"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@tweenjs/tween.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "zip.js",
+      "group": "@zip.js",
+      "version": "2.25.0",
+      "bom-ref": "satellite-dashboard@0.0.0|@zip.js/zip.js@2.25.0",
+      "author": "Gildas Lormeau",
+      "description": "A JavaScript library to zip and unzip files in the browser, Deno and Node.js",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40zip.js/zip.js@2.25.0",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/gildas-lormeau/zip.js.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://gildas-lormeau.github.io/zip.js",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/gildas-lormeau/zip.js/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/@zip.js/zip.js/-/zip.js-2.25.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "a0d46a52e5355c5bba1b977b6748ee7c9f5d4bd5ad78ed31894fcf371b14adbe22b590ac49b9f5f758e9273534d0699ce92ebcd17dc33d9785e44578cc010c02"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:deno",
+          "value": ">=1.0.0"
+        },
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=18.0.0"
+        },
+        {
+          "name": "cdx:npm:package:constraint:engine:bun",
+          "value": ">=0.7.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@zip.js/zip.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "autolinker",
+      "version": "4.1.5",
+      "bom-ref": "satellite-dashboard@0.0.0|autolinker@4.1.5",
+      "author": "Gregory Jacobs",
+      "description": "Utility to automatically link the URLs, email addresses, phone numbers, hashtags, and mentions (Twitter, Instagram) in a given block of text/HTML",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/autolinker@4.1.5",
+      "externalReferences": [
+        {
+          "url": "git://github.com/gregjacobs/Autolinker.js.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/gregjacobs/Autolinker.js",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/gregjacobs/Autolinker.js/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/autolinker/-/autolinker-4.1.5.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "bc47d864f9af54e22e139ebb5c1542b31f12060398b63076f92d6201a27e1e01fe0cd8c072b1de9b686601e0bdc9a34659aca272fe3247ef54689964177a6fb7"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:pnpm",
+          "value": ">=10.10.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/autolinker"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "bitmap-sdf",
+      "version": "1.0.4",
+      "bom-ref": "satellite-dashboard@0.0.0|bitmap-sdf@1.0.4",
+      "author": "Dima Yv",
+      "description": "Calculate SDF for image/bw-data/array",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/bitmap-sdf@1.0.4",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/dfcreative/bitmap-sdf.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/dfcreative/bitmap-sdf#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/dfcreative/bitmap-sdf/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/bitmap-sdf/-/bitmap-sdf-1.0.4.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "d46dd4e27e4913a4408802ccc6ed29d5799e6644de0b018aca4cec2d30aa5737d20da37a4bb7ca9e42247de8e8833fa2c2a0567345180082a728734dee949f0e"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/bitmap-sdf"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "dompurify",
+      "version": "3.4.18",
+      "bom-ref": "satellite-dashboard@0.0.0|dompurify@3.4.18",
+      "author": "Dr.-Ing. Mario Heiderich, Cure53",
+      "description": "DOMPurify is a DOM-only, super-fast, uber-tolerant XSS sanitizer for HTML, MathML and SVG. It runs as JavaScript and works in all modern browsers, as well as in Node.js (via jsdom). DOMPurify is written by security people who have vast background in web attacks and XSS. Fear not.",
+      "licenses": [
+        {
+          "expression": "(MPL-2.0 OR Apache-2.0)",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/dompurify@3.4.18",
+      "externalReferences": [
+        {
+          "url": "git://github.com/cure53/DOMPurify.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/cure53/DOMPurify",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/cure53/DOMPurify/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/dompurify/-/dompurify-3.4.18.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "a1f7b7c08fee366ebc1c89c005814962a431470d4468a02335dac554aaa3518f9466eaef35dd8bfc7b907b4f7bb3fe118af5a26723fab53edaa13f1ab637e1c2"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/dompurify"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "draco3d",
+      "version": "1.5.7",
+      "bom-ref": "satellite-dashboard@0.0.0|draco3d@1.5.7",
+      "author": "Google Draco Team",
+      "description": "Draco is a library for compressing and decompressing 3D geometric meshes and point clouds. It is intended to improve the storage and transmission of 3D graphics.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/draco3d@1.5.7",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/google/draco.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/google/draco#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/google/draco/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/draco3d/-/draco3d-1.5.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "9ba5822adfdeac35dcc3eef42095e71bb3376b0c103c0b19bc9197e7363b6de06aa442f0e910c6918554d16e37005c727b8a436798b62dbc9cfcd346ab08d455"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/draco3d"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "grapheme-splitter",
+      "version": "1.0.4",
+      "bom-ref": "satellite-dashboard@0.0.0|grapheme-splitter@1.0.4",
+      "author": "Orlin Georgiev",
+      "description": "A JavaScript library that breaks strings into their individual user-perceived characters. It supports emojis!",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/grapheme-splitter@1.0.4",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/orling/grapheme-splitter.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/orling/grapheme-splitter",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/orling/grapheme-splitter/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/grapheme-splitter/-/grapheme-splitter-1.0.4.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "6f3879d035bd9133ccd344fccb8a3cbd083cf438bda0b2552d6fca68e1885c958ffe2a8237a58a6246cd385d38bc52c987072961487dc9d87ffb9be93aa57861"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/grapheme-splitter"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jsep",
+      "version": "1.6.0",
+      "bom-ref": "satellite-dashboard@0.0.0|jsep@1.6.0",
+      "author": "Stephen Oney",
+      "description": "a tiny JavaScript expression parser",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/jsep@1.6.0",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/EricSmekens/jsep.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://ericsmekens.github.io/jsep/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/EricSmekens/jsep/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/jsep/-/jsep-1.6.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "63c4ebe78097ec1e58180c28eff9fc7ae9a27445f73a9c7df11cb24159e51ea51a65c3c0f2e5332f6bf5aec86bf72a56f50ea13637c9b60dec2fef2468d13b4c"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">= 20.16.0"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/jsep"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "kdbush",
+      "version": "4.1.0",
+      "bom-ref": "satellite-dashboard@0.0.0|kdbush@4.1.0",
+      "author": "Vladimir Agafonkin",
+      "description": "A very fast static 2D index for points based on kd-tree.",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/kdbush@4.1.0",
+      "externalReferences": [
+        {
+          "url": "git://github.com/mourner/kdbush.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/mourner/kdbush#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/mourner/kdbush/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/kdbush/-/kdbush-4.1.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "7bdbeeaf3ad7250ac55fa724a473f76ef8f997ef429d8ce4c43367350d61d904ea756b1400981788a74635c39ad4463ce5d53c29b43ecff15d41d07b3fef727d"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/kdbush"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ktx-parse",
+      "version": "2.0.0",
+      "bom-ref": "satellite-dashboard@0.0.0|ktx-parse@2.0.0",
+      "author": "Don McCurdy",
+      "description": "KTX 2.0 (.ktx2) parser and serializer.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/ktx-parse@2.0.0",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/donmccurdy/ktx-parse.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/donmccurdy/ktx-parse#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/donmccurdy/ktx-parse/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/ktx-parse/-/ktx-parse-2.0.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "3d6dfc8ba48165a804edce32098aeeeb7e8808292127c14d8cecc07631a40bae4167480495026f15e9d219ceb6487163e458347edf94dfc3cf84c66c59840b0a"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/ktx-parse"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lerc",
+      "version": "2.0.0",
+      "bom-ref": "satellite-dashboard@0.0.0|lerc@2.0.0",
+      "author": "Esri",
+      "description": "Rapid decoding of Lerc compressed raster data for any standard pixel type.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/lerc@2.0.0",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/Esri/lerc.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/Esri/lerc",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/esri/lerc/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/lerc/-/lerc-2.0.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "eeaa3532af19366691e144871e6eb5e67116da53de7962776d3ca8a856dddf90cbc742d41fb0baa6db791430930256c8cecdfe58aae4e52909bf0f0014313686"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/lerc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "meshoptimizer",
+      "version": "1.3.0",
+      "bom-ref": "satellite-dashboard@0.0.0|meshoptimizer@1.3.0",
+      "author": "Arseny Kapoulkine",
+      "description": "Mesh optimization library that makes meshes smaller and faster to render",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/meshoptimizer@1.3.0",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/zeux/meshoptimizer.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/zeux/meshoptimizer",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/zeux/meshoptimizer/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/meshoptimizer/-/meshoptimizer-1.3.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "da866a3007041220ad5d6523206b59ef5a0fc750746716064ea20ab17075c3358586578db0217142e509ce0095ef4e9b45cc0f5ad3067f5a1d990bc072a2a423"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/meshoptimizer"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pako",
+      "version": "3.0.3",
+      "bom-ref": "satellite-dashboard@0.0.0|pako@3.0.3",
+      "description": "zlib port to javascript - fast, modularized, with browser support",
+      "licenses": [
+        {
+          "expression": "(MIT AND Zlib)",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/pako@3.0.3",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/nodeca/pako.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/nodeca/pako#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/nodeca/pako/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/pako/-/pako-3.0.3.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "b66ade6c105823914ec3c408086c0936a13c7e8b42f11fa0c1cc4ebe814dbfe18a7a1388e8b73a601a2535c40d9c2e2ff7a975c2deeb875d3689f0f891579901"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/pako"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rbush",
+      "version": "4.0.1",
+      "bom-ref": "satellite-dashboard@0.0.0|rbush@4.0.1",
+      "author": "Volodymyr Agafonkin",
+      "description": "High-performance 2D spatial index for rectangles (based on R*-tree with bulk loading and bulk insertion algorithms)",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/rbush@4.0.1",
+      "externalReferences": [
+        {
+          "url": "git://github.com/mourner/rbush.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/mourner/rbush",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/mourner/rbush/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/rbush/-/rbush-4.0.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "20fd14a5f79642e8d80bc260d7adab30d734d517f481630c01bd94c6eb3f434a8e170e2509caba66740467052826a5b250627db61ec98f0238c885a8faebe801"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/rbush"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "topojson-client",
+      "version": "3.1.0",
+      "bom-ref": "satellite-dashboard@0.0.0|topojson-client@3.1.0",
+      "author": "Mike Bostock",
+      "description": "Manipulate TopoJSON and convert it to GeoJSON.",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/topojson-client@3.1.0",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/topojson/topojson-client.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/topojson/topojson-client",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/topojson/topojson-client/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/topojson-client/-/topojson-client-3.1.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "eb4e6ec52e9b718c465f0f6a8bad97cab57a437c706e776369c866371bbc1d64ed54fc597c424df5f77f4994b5439e129f6cb44ccc8cc458ff70920da861eb2b"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/topojson-client"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nosleep.js",
+      "version": "0.12.0",
+      "bom-ref": "satellite-dashboard@0.0.0|nosleep.js@0.12.0",
+      "author": "Rich Tibbett",
+      "description": "Prevent display sleep and enable wake lock in any Android or iOS web browser",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/nosleep.js@0.12.0",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/richtr/NoSleep.js.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/richtr/NoSleep.js",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/richtr/NoSleep.js/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/nosleep.js/-/nosleep.js-0.12.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "f5dd476e928b877b1d5a585732153a30c1fec10cca92b81f464615d0405dbedf7d6097e3d2294226b5910d81b6d77d139b81976c4a130b1e5bdf825268ff8784"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/nosleep.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "long",
+      "version": "5.3.2",
+      "bom-ref": "satellite-dashboard@0.0.0|long@5.3.2",
+      "author": "Daniel Wirtz",
+      "description": "A Long class for representing a 64-bit two's-complement integer value.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/long@5.3.2",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/dcodeIO/long.js.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/dcodeIO/long.js#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/dcodeIO/long.js/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/long/-/long-5.3.2.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "98d0206751a6c8d843ec0baa9d31b7fd5436ea8efad3e65804f2a33efba03bcfa72db61f5fa4d5a493ec781be8a5b758faaa59fe52949e611cd4b799612dd000"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/long"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tslib",
+      "version": "2.9.1",
+      "bom-ref": "satellite-dashboard@0.0.0|tslib@2.9.1",
+      "author": "Microsoft Corp.",
+      "description": "Runtime library for TypeScript helper functions",
+      "licenses": [
+        {
+          "license": {
+            "id": "0BSD",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/tslib@2.9.1",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/Microsoft/tslib.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://www.typescriptlang.org/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/Microsoft/TypeScript/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "6b8531f552ae20c1ec392ec435b12aea12b66466084f6ed1b65d04e1e0fd2aac3184a89078c644ffdc5bdc8758c166923b220140b1318508170d3628882c6758"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/tslib"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "trusted-types",
+      "group": "@types",
+      "version": "2.0.7",
+      "bom-ref": "satellite-dashboard@0.0.0|@types/trusted-types@2.0.7",
+      "description": "TypeScript definitions for trusted-types",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/trusted-types@2.0.7",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/DefinitelyTyped/DefinitelyTyped.git#types/trusted-types",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/trusted-types",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/@types/trusted-types/-/trusted-types-2.0.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "49c68f767d5d41cce06e5d101537933a65471542eddfde17260390368c95859eabdaf2e730b25f04f779dd2079d93ff71b7e95235fe0d8c65a5f47300ee5ec7f"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@types/trusted-types"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "quickselect",
+      "version": "3.0.0",
+      "bom-ref": "satellite-dashboard@0.0.0|quickselect@3.0.0",
+      "author": "Vladimir Agafonkin",
+      "description": "A tiny and fast selection algorithm in JavaScript.",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/quickselect@3.0.0",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/mourner/quickselect.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/mourner/quickselect#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/mourner/quickselect/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/quickselect/-/quickselect-3.0.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "5dd8d402b6cae019b97cb2ef966e4aa5314e88e4e181f5962386b10190d683813fd2629d67223db4d11f76cdbba828b5cdefefc13475ea4be6986851adaddcda"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/quickselect"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "commander",
+      "version": "2.20.3",
+      "bom-ref": "satellite-dashboard@0.0.0|commander@2.20.3",
+      "author": "TJ Holowaychuk",
+      "description": "the complete solution for node.js command-line programs",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/commander@2.20.3",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/tj/commander.js.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/tj/commander.js#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        },
+        {
+          "url": "https://github.com/tj/commander.js/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "https://registry.npmjs.org/commander/-/commander-2.20.3.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "1a956498cf2f176bd05248f62ef6660f7e49c5e24e2c2c09f5c524ba0ca4da7ba16efdfe989be92d862dfb4f9448cc44fa88fe7b2fe52449e1670ef9c7f38c71"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/commander"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "satellite-dashboard@0.0.0",
+      "dependsOn": [
+        "satellite-dashboard@0.0.0|cesium@1.147.0",
+        "satellite-dashboard@0.0.0|react-dom@19.3.1",
+        "satellite-dashboard@0.0.0|react-router@7.18.6",
+        "satellite-dashboard@0.0.0|react@19.3.1",
+        "satellite-dashboard@0.0.0|resium@1.28.0"
+      ]
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|cesium@1.147.0",
+      "dependsOn": [
+        "satellite-dashboard@0.0.0|@cesium/core@0.1.1",
+        "satellite-dashboard@0.0.0|@cesium/engine@26.5.0",
+        "satellite-dashboard@0.0.0|@cesium/gltf@0.1.1",
+        "satellite-dashboard@0.0.0|@cesium/widgets@16.3.1",
+        "satellite-dashboard@0.0.0|protobufjs@8.8.1"
+      ]
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|react-dom@19.3.1",
+      "dependsOn": ["satellite-dashboard@0.0.0|react@19.3.1", "satellite-dashboard@0.0.0|scheduler@0.28.0"]
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|react-router@7.18.6",
+      "dependsOn": [
+        "satellite-dashboard@0.0.0|cookie@1.1.1",
+        "satellite-dashboard@0.0.0|react-dom@19.3.1",
+        "satellite-dashboard@0.0.0|react@19.3.1",
+        "satellite-dashboard@0.0.0|set-cookie-parser@2.7.3"
+      ]
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|react@19.3.1"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|resium@1.28.0",
+      "dependsOn": [
+        "satellite-dashboard@0.0.0|cesium@1.147.0",
+        "satellite-dashboard@0.0.0|react-dom@19.3.1",
+        "satellite-dashboard@0.0.0|react@19.3.1"
+      ]
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|@cesium/core@0.1.1",
+      "dependsOn": [
+        "satellite-dashboard@0.0.0|earcut@3.0.2",
+        "satellite-dashboard@0.0.0|mersenne-twister@1.1.0",
+        "satellite-dashboard@0.0.0|urijs@1.19.11"
+      ]
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|@cesium/engine@26.5.0",
+      "dependsOn": [
+        "satellite-dashboard@0.0.0|@cesium/core@0.1.1",
+        "satellite-dashboard@0.0.0|@cesium/gltf@0.1.1",
+        "satellite-dashboard@0.0.0|@cesium/wasm-splats@0.1.0-alpha.2",
+        "satellite-dashboard@0.0.0|@spz-loader/core@0.3.1",
+        "satellite-dashboard@0.0.0|@tweenjs/tween.js@25.0.0",
+        "satellite-dashboard@0.0.0|@zip.js/zip.js@2.25.0",
+        "satellite-dashboard@0.0.0|autolinker@4.1.5",
+        "satellite-dashboard@0.0.0|bitmap-sdf@1.0.4",
+        "satellite-dashboard@0.0.0|dompurify@3.4.18",
+        "satellite-dashboard@0.0.0|draco3d@1.5.7",
+        "satellite-dashboard@0.0.0|grapheme-splitter@1.0.4",
+        "satellite-dashboard@0.0.0|jsep@1.6.0",
+        "satellite-dashboard@0.0.0|kdbush@4.1.0",
+        "satellite-dashboard@0.0.0|ktx-parse@2.0.0",
+        "satellite-dashboard@0.0.0|lerc@2.0.0",
+        "satellite-dashboard@0.0.0|mersenne-twister@1.1.0",
+        "satellite-dashboard@0.0.0|meshoptimizer@1.3.0",
+        "satellite-dashboard@0.0.0|pako@3.0.3",
+        "satellite-dashboard@0.0.0|protobufjs@8.8.1",
+        "satellite-dashboard@0.0.0|rbush@4.0.1",
+        "satellite-dashboard@0.0.0|topojson-client@3.1.0",
+        "satellite-dashboard@0.0.0|urijs@1.19.11"
+      ]
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|@cesium/gltf@0.1.1",
+      "dependsOn": ["satellite-dashboard@0.0.0|@cesium/core@0.1.1"]
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|@cesium/widgets@16.3.1",
+      "dependsOn": [
+        "satellite-dashboard@0.0.0|@cesium/core@0.1.1",
+        "satellite-dashboard@0.0.0|@cesium/engine@26.5.0",
+        "satellite-dashboard@0.0.0|nosleep.js@0.12.0"
+      ]
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|protobufjs@8.8.1",
+      "dependsOn": ["satellite-dashboard@0.0.0|long@5.3.2"]
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|scheduler@0.28.0"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|cookie@1.1.1"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|set-cookie-parser@2.7.3"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|earcut@3.0.2"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|mersenne-twister@1.1.0"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|urijs@1.19.11"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|@cesium/wasm-splats@0.1.0-alpha.2"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|@spz-loader/core@0.3.1"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|@tweenjs/tween.js@25.0.0"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|@zip.js/zip.js@2.25.0"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|autolinker@4.1.5",
+      "dependsOn": ["satellite-dashboard@0.0.0|tslib@2.9.1"]
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|bitmap-sdf@1.0.4"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|dompurify@3.4.18",
+      "dependsOn": ["satellite-dashboard@0.0.0|@types/trusted-types@2.0.7"]
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|draco3d@1.5.7"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|grapheme-splitter@1.0.4"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|jsep@1.6.0"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|kdbush@4.1.0"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|ktx-parse@2.0.0"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|lerc@2.0.0"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|meshoptimizer@1.3.0"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|pako@3.0.3"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|rbush@4.0.1",
+      "dependsOn": ["satellite-dashboard@0.0.0|quickselect@3.0.0"]
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|topojson-client@3.1.0",
+      "dependsOn": ["satellite-dashboard@0.0.0|commander@2.20.3"]
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|nosleep.js@0.12.0"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|long@5.3.2"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|tslib@2.9.1"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|@types/trusted-types@2.0.7"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|quickselect@3.0.0"
+    },
+    {
+      "ref": "satellite-dashboard@0.0.0|commander@2.20.3"
+    }
+  ]
+}
