@@ -52,8 +52,13 @@ export type OscsState = 'idle' | 'sending' | 'receiving';
 export type SunlightState = 'sunlight' | 'shadow';
 export type ChargeState = 'charging' | 'draining';
 export type StarTrackerState = 'ok' | 'no-lock';
-/** Satellite modes are not final yet (Appendix 5: "other modes to confirm"). */
-export type SatelliteMode = 'nominal' | 'safe' | 'imaging';
+/**
+ * The satellite sends its mode as text, and it can have many modes (ISISpace).
+ * Known so far: "nominal", "safe" and "imaging". Show any other mode as it comes in.
+ */
+export type SatelliteMode = string;
+/** The de-orbit sail is folded in until the end of the mission */
+export type SailState = 'stowed' | 'deployed';
 
 // ---------- Ground station passes ----------
 

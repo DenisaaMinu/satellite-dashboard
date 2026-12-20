@@ -8,6 +8,9 @@ export type LegendSwatch =
     | "safe-range"      // dark green block
     | "pass"            // pass-over-the-ground-station band
     | "line"            // solid white line
+    | "line-dashed"     // dashed grey line (a second line)
+    | "line-dotted"     // dotted grey line (a third line)
+    | "limit-dotted"    // red dotted line (a hard limit, like the battery cut-off)
     | "dot"             // white dot
     | "limit-critical"  // red dashed line
     | "limit-caution"   // yellow dashed line

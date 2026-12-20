@@ -6,20 +6,23 @@
 import type { Alert } from "../types/alerts";
 import type { Pass } from "../types/telemetry";
 import type {
+    AttitudeHistory,
     AttitudeTelemetry,
     CommunicationsTelemetry,
     OrbitTelemetry,
     OverviewTelemetry,
     PassSchedule,
     PayloadTelemetry,
+    PowerHistory,
     PowerTelemetry,
     StoragePoint,
+    ThermalHistory,
     ThermalTelemetry,
 } from "../types/tabs";
 import { overviewMock } from "../data/overview";
-import { powerMock } from "../data/power";
-import { thermalMock } from "../data/thermal";
-import { attitudeMock } from "../data/attitude";
+import { powerHistoryMock, powerMock } from "../data/power";
+import { thermalHistoryMock, thermalMock } from "../data/thermal";
+import { attitudeHistoryMock, attitudeMock } from "../data/attitude";
 import { communicationsMock } from "../data/communications";
 import { payloadMock, storageHistoryMock } from "../data/payload";
 import { orbitMock } from "../data/orbit";
@@ -83,6 +86,21 @@ export function getOrbit(): Promise<OrbitTelemetry> {
 /** Newest pass first */
 export function getPasses(): Promise<Pass[]> {
     return Promise.resolve(passesMock);
+}
+
+/** Battery 1 and 2 voltage over the last 3 orbits, oldest first */
+export async function getPowerHistory(): Promise<PowerHistory> {
+    return powerHistoryMock;
+}
+
+/** Each Attitude control value over the last 3 orbits, oldest first */
+export async function getAttitudeHistory(): Promise<AttitudeHistory> {
+    return attitudeHistoryMock;
+}
+
+/** Each temperature over the last 3 orbits, oldest first */
+export async function getThermalHistory(): Promise<ThermalHistory> {
+    return thermalHistoryMock;
 }
 
 /** Storage used over the last 3 orbits, oldest first */

@@ -10,11 +10,23 @@
   grid-column: 1 / -1;
   background: var(--color-panel);
   border-bottom: var(--border);
+  /* stays at the top while the page scrolls */
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topbar);
 }
 
 .sidebar {
   background: var(--color-panel);
   border-right: var(--border);
+  /* stays below the top bar while the page scrolls */
+  position: sticky;
+  top: var(--topbar-height);
+  /* a grid item stretches to the full page height and then cannot stick:
+     start = only as tall as we say, and that is the screen minus the top bar */
+  align-self: start;
+  height: calc(100vh - var(--topbar-height));
+  overflow-y: auto;   /* on a very short screen the tabs can still be scrolled */
 }
 
 .content {
