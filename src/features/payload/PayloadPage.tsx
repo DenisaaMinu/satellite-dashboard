@@ -1,25 +1,13 @@
-import {
-    getOrbit,
-    getPasses,
-    getPassSchedule,
-    getPayload,
-    getStorageHistory,
-} from "../../api/telemetry";
-import { useApi } from "../../api/useApi";
+import { getOrbit, getPasses, getPassSchedule, getPayload, getStorageHistory } from "../../api/telemetry";
+import { useApiQuery } from "../../api/useApi";
 import { useNow } from "../../api/useNow";
+import { PageError, PageLoading } from "../../components/AsyncState/PageState";
 import { ChartLegend } from "../../components/ChartLegend/ChartLegend";
 import { StatusBadge } from "../../components/StatusBadge/StatusBadge";
 import { TabPage } from "../../components/TabPage/TabPage";
 import { ValueCard } from "../../components/ValueCard/ValueCard";
 import { ValueTable, type ValueTableRow } from "../../components/ValueTable/ValueTable";
-import {
-    formatAge,
-    formatShortAge,
-    formatUtcTime,
-    isStale,
-    onOffLabels,
-    oscsLabels,
-} from "../../utils/format";
+import { formatAge, formatShortAge, formatUtcTime, isStale, onOffLabels, oscsLabels } from "../../utils/format";
 import { StorageChart } from "./StorageChart";
 
 import styles from "./PayloadPage.module.css";
@@ -27,13 +15,44 @@ import styles from "./PayloadPage.module.css";
 const MS_PER_MINUTE = 60_000;
 
 export function PayloadPage() {
-    const payload = useApi(getPayload);
-    const history = useApi(getStorageHistory);
-    const passes = useApi(getPasses);
-    const schedule = useApi(getPassSchedule);
-    const orbit = useApi(getOrbit);
+    const payloadQuery = useApiQuery(getPayload);
+    const historyQuery = useApiQuery(getStorageHistory);
+    const passesQuery = useApiQuery(getPasses);
+    const scheduleQuery = useApiQuery(getPassSchedule);
+    const orbitQuery = useApiQuery(getOrbit);
     const now = useNow(); // live, re-renders every second
-    if (!payload || !history || !passes || !schedule || !orbit) return null; // still loading
+
+    const error =
+        payloadQuery.error ?? historyQuery.error ?? passesQuery.error ?? scheduleQuery.error ?? orbitQuery.error;
+    if (error) {
+        return (
+            <TabPage title="Payload">
+                <PageError
+                    message={error}
+                    onRetry={() => {
+                        payloadQuery.retry();
+                        historyQuery.retry();
+                        passesQuery.retry();
+                        scheduleQuery.retry();
+                        orbitQuery.retry();
+                    }}
+                />
+            </TabPage>
+        );
+    }
+
+    const payload = payloadQuery.data;
+    const history = historyQuery.data;
+    const passes = passesQuery.data;
+    const schedule = scheduleQuery.data;
+    const orbit = orbitQuery.data;
+    if (!payload || !history || !passes || !schedule || !orbit) {
+        return (
+            <TabPage title="Payload">
+                <PageLoading label="Loading payload telemetry..." />
+            </TabPage>
+        );
+    }
 
     const { storageUsed, payloadCurrent, payloadTemperature, camera, photosTaken, oscs, cameraToSun } = payload;
 
@@ -86,7 +105,13 @@ export function PayloadPage() {
             label: camera.label,
             now: cameraText,
             lowestHighest: `${payload.photosLastOrbit} photos this orbit`,
-            status: <StatusBadge status={camera.status} label={camera.value ? onOffLabels[camera.value] : undefined} variant="quiet" />,
+            status: (
+                <StatusBadge
+                    status={camera.status}
+                    label={camera.value ? onOffLabels[camera.value] : undefined}
+                    variant="quiet"
+                />
+            ),
         },
         {
             label: oscs.label,

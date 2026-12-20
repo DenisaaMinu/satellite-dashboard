@@ -6,6 +6,7 @@ import {
     Cartesian3,
     Color,
     ImageryLayer,
+    Math as CesiumMath,
     TileMapServiceImageryProvider,
 } from "cesium";
 import type { GroundTrackPoint } from "../../types/tabs";
@@ -17,6 +18,8 @@ import styles from "./Globe3D.module.css";
 const CAMERA_DISTANCE_M = 16_000_000;
 const SATELLITE_SIZE_PX = 10;
 const ORBIT_LINE_WIDTH_PX = 2;
+const ROTATE_STEP_RAD = CesiumMath.toRadians(15);
+const ZOOM_STEP_M = 2_000_000;
 
 /**
  * Cesium can't read CSS variables, so we read the token value here and convert it.
@@ -24,15 +27,14 @@ const ORBIT_LINE_WIDTH_PX = 2;
  */
 function tokenColor(token: string): Color {
     const value = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
-    return Color.fromCssColorString(value);
+    return Color.fromCssColorString(value || "#f2f2f4");
 }
 
 /**
- * Puts the camera above the last known position when the globe opens.
- * It must be a child of <Viewer>: Resium only renders children after the Cesium viewer
- * exists, so useCesium() is sure to give us the camera here.
+ * Positions the camera at initial load AND provides single-pointer accessible controls
+ * (Rotate, Zoom, Reset) to satisfy WCAG 2.2 SC 2.5.7 (Dragging Movements) and SC 2.5.8 (Target Size).
  */
-function StartCamera({ lon, lat }: { lon: number; lat: number }) {
+function GlobeCameraControls({ lon, lat }: { lon: number; lat: number }) {
     const { camera, scene } = useCesium();
     // Only the first position: when the satellite moves later (live data),
     // the camera stays where the operator put it instead of jumping every second.
@@ -40,11 +42,84 @@ function StartCamera({ lon, lat }: { lon: number; lat: number }) {
 
     useEffect(() => {
         if (!camera || !scene) return;
-        camera.setView({ destination: Cartesian3.fromDegrees(start.current.lon, start.current.lat, CAMERA_DISTANCE_M) });
-        scene.requestRender(); // needed with requestRenderMode, or the old view stays on screen
+        camera.setView({
+            destination: Cartesian3.fromDegrees(start.current.lon, start.current.lat, CAMERA_DISTANCE_M),
+        });
+        scene.requestRender();
     }, [camera, scene]);
 
-    return null;
+    function runCameraAction(action: () => void) {
+        if (!camera || !scene) return;
+        action();
+        scene.requestRender();
+    }
+
+    return (
+        <div className={styles.controls} role="group" aria-label="3D globe camera controls">
+            <button
+                type="button"
+                className={styles.controlButton}
+                aria-label="Rotate globe west"
+                onClick={() => runCameraAction(() => camera?.rotateLeft(ROTATE_STEP_RAD))}
+            >
+                ←
+            </button>
+            <button
+                type="button"
+                className={styles.controlButton}
+                aria-label="Rotate globe east"
+                onClick={() => runCameraAction(() => camera?.rotateRight(ROTATE_STEP_RAD))}
+            >
+                →
+            </button>
+            <button
+                type="button"
+                className={styles.controlButton}
+                aria-label="Rotate globe north"
+                onClick={() => runCameraAction(() => camera?.rotateUp(ROTATE_STEP_RAD))}
+            >
+                ↑
+            </button>
+            <button
+                type="button"
+                className={styles.controlButton}
+                aria-label="Rotate globe south"
+                onClick={() => runCameraAction(() => camera?.rotateDown(ROTATE_STEP_RAD))}
+            >
+                ↓
+            </button>
+            <button
+                type="button"
+                className={styles.controlButton}
+                aria-label="Zoom in"
+                onClick={() => runCameraAction(() => camera?.zoomIn(ZOOM_STEP_M))}
+            >
+                +
+            </button>
+            <button
+                type="button"
+                className={styles.controlButton}
+                aria-label="Zoom out"
+                onClick={() => runCameraAction(() => camera?.zoomOut(ZOOM_STEP_M))}
+            >
+                −
+            </button>
+            <button
+                type="button"
+                className={styles.controlButton}
+                aria-label="Reset globe view to satellite"
+                onClick={() =>
+                    runCameraAction(() =>
+                        camera?.setView({
+                            destination: Cartesian3.fromDegrees(lon, lat, CAMERA_DISTANCE_M),
+                        }),
+                    )
+                }
+            >
+                Reset
+            </button>
+        </div>
+    );
 }
 
 interface Globe3DProps {
@@ -63,7 +138,10 @@ export const Globe3D = memo(function Globe3D({ track, altitudeKm }: Globe3DProps
     // Created once. useMemo, or every render would make a new layer and reload the images.
     // NaturalEarthII ships with Cesium: no account, token or internet needed.
     const baseLayer = useMemo(
-        () => ImageryLayer.fromProviderAsync(TileMapServiceImageryProvider.fromUrl(buildModuleUrl("Assets/Textures/NaturalEarthII"))),
+        () =>
+            ImageryLayer.fromProviderAsync(
+                TileMapServiceImageryProvider.fromUrl(buildModuleUrl("Assets/Textures/NaturalEarthII")),
+            ),
         [],
     );
 
@@ -76,11 +154,10 @@ export const Globe3D = memo(function Globe3D({ track, altitudeKm }: Globe3DProps
     );
     const satellite = orbit[orbit.length - 1];
 
-    const ariaLabel =
-        `3D globe with the orbit of the last orbit. Last known position ${formatLatitude(last.lat)}, ${formatLongitude(last.lon)}.`;
+    const ariaLabel = `3D globe with the orbit of the last orbit. Last known position ${formatLatitude(last.lat)}, ${formatLongitude(last.lon)}.`;
 
     return (
-        <figure className={styles.globe} role="img" aria-label={ariaLabel}>
+        <figure className={styles.globe} aria-label={ariaLabel}>
             <Viewer
                 className={styles.viewer}
                 baseLayer={baseLayer}
@@ -96,10 +173,10 @@ export const Globe3D = memo(function Globe3D({ track, altitudeKm }: Globe3DProps
                 fullscreenButton={false}
                 infoBox={false}
                 selectionIndicator={false}
-                // Only redraw when something changes (mouse drag, new data), saves CPU
+                // Only redraw when something changes (mouse drag, button click, new data), saves CPU
                 requestRenderMode
             >
-                <StartCamera lon={last.lon} lat={last.lat} />
+                <GlobeCameraControls lon={last.lon} lat={last.lat} />
                 <Entity name="Orbit, last orbit">
                     <PolylineGraphics
                         positions={orbit}
