@@ -29,10 +29,18 @@
   border-left: var(--tab-indicator-width) solid var(--color-line-strong);
 }
 
-.critical { border-left-color: var(--status-critical); }
-.serious { border-left-color: var(--status-serious); }
-.caution { border-left-color: var(--status-caution); }
-.resolved { border-left-color: var(--color-line-strong); }
+.critical {
+  border-left-color: var(--status-critical);
+}
+.serious {
+  border-left-color: var(--status-serious);
+}
+.caution {
+  border-left-color: var(--status-caution);
+}
+.resolved {
+  border-left-color: var(--color-line-strong);
+}
 
 .text {
   display: flex;
@@ -65,11 +73,17 @@
 }
 
 .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-1);
   font: var(--text-small);
   color: var(--color-text);
 }
 
 .button {
+  min-width: 44px;
+  min-height: 36px;
   border: var(--border);
   background: none;
   cursor: pointer;
@@ -105,6 +119,9 @@
 
 /* <summary> is clickable */
 summary.groupTitle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
   cursor: pointer;
   margin-bottom: var(--space-2);
 }

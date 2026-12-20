@@ -1,6 +1,7 @@
 import styles from "./TopBar.module.css";
 import logo from "../../assets/inholland-logo.svg";
 
+import { HelpMenu } from "../HelpMenu/HelpMenu";
 import { HealthMenu } from "../../features/alerts/HealthMenu";
 import { getCommunications, getPassSchedule } from "../../api/telemetry";
 import { useSimulation } from "../../api/simulation";
@@ -64,6 +65,7 @@ export function TopBar() {
             <div className={styles.health}>
                 <span className={styles.healthLabel}>Overall health</span>
                 <HealthMenu />
+                <HelpMenu />
             </div>
         </div>
     );
