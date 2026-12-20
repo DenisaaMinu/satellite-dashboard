@@ -8,12 +8,20 @@ import jsxA11y from "eslint-plugin-jsx-a11y";
 import pluginSecurity from "eslint-plugin-security";
 import eslintConfigPrettier from "eslint-config-prettier";
 
+const TYPE_CHECKED_FILES = ["src/**/*.{ts,tsx}", "vite.config.ts"];
+const TYPE_CHECKED_IGNORES = ["**/*.{test,spec}.{ts,tsx}", "src/setupTests.ts", "src/vitest.d.ts"];
+
 export default tseslint.config(
     {
         ignores: ["dist/**", "coverage/**", "playwright-report/**", "test-results/**", "node_modules/**", "scripts/**"],
     },
     js.configs.recommended,
-    ...tseslint.configs.recommendedTypeChecked,
+    ...tseslint.configs.recommended,
+    ...tseslint.configs.recommendedTypeChecked.map((config) => ({
+        ...config,
+        files: TYPE_CHECKED_FILES,
+        ignores: TYPE_CHECKED_IGNORES,
+    })),
     pluginSecurity.configs.recommended,
     {
         files: ["**/*.{ts,tsx}"],
@@ -23,6 +31,7 @@ export default tseslint.config(
             ecmaVersion: 2022,
             globals: {
                 ...globals.browser,
+                ...globals.node,
             },
         },
         settings: {
@@ -32,7 +41,8 @@ export default tseslint.config(
         },
     },
     {
-        files: ["**/*.{ts,tsx}"],
+        files: TYPE_CHECKED_FILES,
+        ignores: TYPE_CHECKED_IGNORES,
         languageOptions: {
             ecmaVersion: 2022,
             globals: {
@@ -43,6 +53,9 @@ export default tseslint.config(
                 tsconfigRootDir: import.meta.dirname,
             },
         },
+    },
+    {
+        files: ["**/*.{ts,tsx}"],
         plugins: {
             "react-hooks": reactHooks,
             "react-refresh": reactRefresh,
@@ -53,25 +66,16 @@ export default tseslint.config(
             "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
             "@typescript-eslint/no-explicit-any": "error",
             "no-console": ["warn", { allow: ["warn", "error"] }],
+            "jsx-a11y/label-has-associated-control": ["error", { depth: 3 }],
         },
     },
     {
-        files: ["**/*.{js,mjs,cjs}", "vitest.config.ts", "playwright.config.ts", "e2e/**/*.{ts,tsx}"],
-        ...tseslint.configs.disableTypeChecked,
+        files: ["**/*.{js,mjs,cjs}"],
         languageOptions: {
             ecmaVersion: 2022,
             globals: {
-                ...globals.browser,
                 ...globals.node,
             },
-        },
-    },
-    {
-        files: ["**/*.{test,spec}.{ts,tsx}", "e2e/**/*.{ts,tsx}"],
-        rules: {
-            "@typescript-eslint/no-unsafe-assignment": "off",
-            "@typescript-eslint/no-unsafe-call": "off",
-            "@typescript-eslint/no-unsafe-member-access": "off",
         },
     },
     {

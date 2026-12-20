@@ -60,7 +60,8 @@ export function DemosPage() {
                         <span>
                             Stage {simulation.stage}: {runningStage?.title} ·{" "}
                             {modes.find((m) => m.value === simulation.mode)?.title} · started{" "}
-                            {formatUtcTime(new Date(simulation.startedAt))} UTC, {formatElapsed(now.getTime() - simulation.startedAt)} ago
+                            {formatUtcTime(new Date(simulation.startedAt))} UTC,{" "}
+                            {formatElapsed(now.getTime() - simulation.startedAt)} ago
                         </span>
                     </>
                 ) : (
@@ -76,8 +77,9 @@ export function DemosPage() {
                 <legend className={styles.legend}>1. Data mode</legend>
                 <div className={styles.options}>
                     {modes.map((option) => (
-                        <label key={option.value} className={styles.option}>
+                        <label key={option.value} htmlFor={`demo-mode-${option.value}`} className={styles.option}>
                             <input
+                                id={`demo-mode-${option.value}`}
                                 type="radio"
                                 name="mode"
                                 value={option.value}
@@ -97,8 +99,9 @@ export function DemosPage() {
                 <legend className={styles.legend}>2. Stage</legend>
                 <div className={styles.stages}>
                     {simulationStages.map((option) => (
-                        <label key={option.stage} className={styles.option}>
+                        <label key={option.stage} htmlFor={`demo-stage-${option.stage}`} className={styles.option}>
                             <input
+                                id={`demo-stage-${option.stage}`}
                                 type="radio"
                                 name="stage"
                                 value={option.stage}
