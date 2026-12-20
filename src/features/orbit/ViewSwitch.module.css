@@ -5,6 +5,8 @@
 }
 
 .option {
+  min-width: 44px;
+  min-height: 36px;
   border: none;
   background: none;
   cursor: pointer;
